@@ -1,0 +1,76 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:u="sap.ui.unified">
+
+  <Dialog
+    id="importExcelDialog"
+    class="dmImportDialog"
+    contentWidth="58rem"
+    draggable="true"
+    resizable="false"
+    verticalScrolling="false"
+    horizontalScrolling="false">
+
+    <customHeader>
+      <Bar class="dmImportHeaderBar">
+        <contentLeft>
+          <HBox alignItems="Center" class="dmImportHeaderLeft">
+            <core:Icon src="sap-icon://excel-attachment" class="dmImportHeaderFileIcon"/>
+
+            <VBox class="dmImportHeaderText" width="100%">
+              <Title text="Import Donors from Excel" level="H2" class="dmImportTitle"/>
+              <Text text="Upload an Excel file to bulk import donor records" class="dmImportSubTitle" wrapping="true"/>
+            </VBox>
+          </HBox>
+        </contentLeft>
+
+        <contentRight>
+          <Button icon="sap-icon://decline" type="Transparent" press=".onCloseImportDialog" class="dmImportCloseBtn"/>
+        </contentRight>
+      </Bar>
+    </customHeader>
+
+    <content>
+      <VBox class="dmImportContent" width="100%">
+
+        <!-- Drop Zone -->
+        <VBox class="dmDropZone" width="100%">
+          <VBox class="dmDropInner" width="100%">
+            <core:Icon src="sap-icon://upload" class="dmDropIcon"/>
+            <Title text="Drag &amp; drop your Excel file" level="H4" class="dmDropTitle"/>
+
+            <HBox justifyContent="Center" alignItems="Center" class="dmDropHintRow">
+              <Text text="or click to" class="dmDropHint"/>
+              <Link text="browse" press=".onBrowseExcel" class="dmDropLink"/>
+              <Text text="• Supports .xlsx and .xls" class="dmDropHint"/>
+            </HBox>
+          </VBox>
+        </VBox>
+
+        <u:FileUploader
+          id="excelUploader"
+          name="excel"
+          fileType="xlsx,xls"
+          change=".onExcelFileChange"
+          visible="false"/>
+
+      </VBox>
+    </content>
+
+    <beginButton>
+      <Button text="Cancel" type="Default" press=".onCloseImportDialog" class="dmImportCancelBtn"/>
+    </beginButton>
+
+    <endButton>
+      <Button
+        text="Import"
+        type="Emphasized"
+        enabled="{= !!${view>/excelFileSelected} }"
+        press=".onImportExcel"
+        class="dmImportPrimaryBtn"/>
+    </endButton>
+
+  </Dialog>
+
+</core:FragmentDefinition>

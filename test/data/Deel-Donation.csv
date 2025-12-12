@@ -1,0 +1,6 @@
+ID;amount;currencyCode;city;cause;donationDate;donor_ID;campaign_ID;createdAt;createdBy;modifiedAt;modifiedBy
+7bfb7e59-6199-4d26-94b1-d518fd85b619;250.00;USD;New York;Hunger;2021-07-10;7bfb7e59-6199-4d26-94b1-d518fd85b619;4252566b-abdc-4df1-82fa-a602c2f66742;2021-07-10T10:00:00Z;admin;2021-07-10T10:00:00Z;admin
+4252566b-abdc-4df1-82fa-a602c2f66742;150.00;BRL;Rio de Janeiro;Environment;2021-06-15;4252566b-abdc-4df1-82fa-a602c2f66742;7bfb7e59-6199-4d26-94b1-d518fd85b619;2021-06-15T11:00:00Z;admin;2021-06-15T11:00:00Z;admin
+336ddfb8-d4ce-4340-813c-4b7ffb819957;500.00;KES;Nairobi;Health;2021-06-20;336ddfb8-d4ce-4340-813c-4b7ffb819957;336ddfb8-d4ce-4340-813c-4b7ffb819957;2021-06-20T09:30:00Z;admin;2021-06-20T09:30:00Z;admin
+ed09509a-87e5-44ef-86d9-34d10a1abdbc;1000.00;INR;Delhi;Education;2021-08-15;ed09509a-87e5-44ef-86d9-34d10a1abdbc;ed09509a-87e5-44ef-86d9-34d10a1abdbc;2021-08-15T12:15:00Z;admin;2021-08-15T12:15:00Z;admin
+ee436ccb-7890-464c-ae55-d8312343a325;300.00;CAD;Toronto;Animals;2021-09-10;ee436ccb-7890-464c-ae55-d8312343a325;ee436ccb-7890-464c-ae55-d8312343a325;2021-09-10T07:45:00Z;admin;2021-09-10T07:45:00Z;admin

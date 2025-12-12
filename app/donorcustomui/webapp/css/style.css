@@ -1,0 +1,1113 @@
+/* ================= GENERAL ================= */
+.dmPage {
+    background-color: #f5f5f7;
+}
+
+.dmPageContent {
+    padding: 2rem 3rem 3rem 3rem;
+}
+
+/* ================= HEADER ================= */
+.dmHeaderRow {
+    margin-bottom: 1.5rem;
+}
+
+.dmTitle {
+    font-size: 1.9rem;
+    font-weight: 700;
+}
+
+.dmSubTitle {
+    color: #6b6b6b;
+    margin-top: 0.25rem;
+}
+
+/* ================= ADD DONOR BUTTON ================= */
+.dmAddDonorButton {
+    border-radius: 999px !important;
+    background-color: #8b5cf6 !important;
+    color: #ffffff !important;
+}
+
+.dmAddDonorButton .sapMBtnInner {
+    border-radius: 999px !important;
+    background-color: #8b5cf6 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 1.8rem !important;
+    height: 2.5rem !important;
+    line-height: 2.5rem !important;
+}
+
+/* ================= SEARCH ================= */
+.dmSearchShell {
+    width: 100%;
+    background: #ffffff;
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.dmSearchField {
+    max-width: none;
+}
+
+.dmSearchField .sapMSFF {
+    width: 100%;
+}
+
+.dmSearchField .sapMSF {
+    border-radius: 0.75rem;
+}
+
+.dmStatusSelect {
+    min-width: 9rem;
+}
+
+.dmFilterButton .sapMBtnInner {
+    border-radius: 0.75rem;
+}
+
+/* ================= KPI ================= */
+.dmKpiRow {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.dmKpiCard {
+    flex: 1;
+    border-radius: 1.25rem;
+    background-color: #ffffff;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+    padding: 1.25rem 1.5rem;
+}
+
+.dmKpiCardInner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dmKpiIconTotal {
+    background-color: #f3e8ff;
+}
+
+.dmKpiIconActive {
+    background-color: #dcfce7;
+}
+
+.dmKpiLabel {
+    font-size: 0.9rem;
+    color: #6b6b6b;
+}
+
+.dmKpiValue {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.dmKpiNoIconBox {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+/* ================= LIST ================= */
+.dmSectionLabel {
+    margin-bottom: 0.75rem;
+    color: #6b6b6b;
+}
+
+.dmDonorList {
+    background-color: transparent;
+}
+
+.dmDonorListItem {
+    padding: 1.1rem 1.5rem;
+    border-radius: 1rem;
+    margin-bottom: 12px;
+}
+
+/* ================= LEFT ================= */
+.dmDonorLeft {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dmDonorNameRow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.2rem;
+}
+
+.dmDonorName {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.dmDonorStatusBadge {
+    background-color: #e3f7ec;
+    color: #108a4a;
+    border-radius: 999px;
+    padding: 0.1rem 0.7rem;
+    font-size: 0.78rem;
+}
+
+/* ================= CONTACT ROW (FINAL & FIXED) ================= */
+.dmDonorContactRow {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 160px; /* عمود الجوال موحد */
+    column-gap: 2.5rem;                          /* المسافة بين الإيميل والجوال */
+    align-items: center;
+    margin-top: 0.1rem;
+    color: #6b6b6b;
+}
+
+.dmDonorContactRow .emailCol,
+.dmDonorContactRow .phoneCol {
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 1.2rem;
+}
+
+/* الأيقونة = مصدر المسافة */
+.dmDonorIcon {
+    font-size: 1rem !important;
+    color: #6b6b6b !important;
+    line-height: 1.2rem !important;
+    margin-right: 0.6rem !important;  /* ✅ المسافة بين الأيقونة والنص */
+    margin-left: 0 !important;
+    vertical-align: middle !important;
+}
+
+/* النص */
+.dmDonorContactText {
+    font-size: 0.9rem;
+    line-height: 1.2rem;
+    margin: 0 !important;
+}
+
+/* ================= RIGHT ================= */
+.dmDonorRight {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.dmDonorAmount {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.dmDonorDonations {
+    font-size: 0.8rem;
+    color: #6b6b6b;
+}
+/* ============ IMPORT EXCEL DIALOG (SCOPED) ============ */
+.dmImportDialog .sapMDialogSection {
+  padding: 0 !important;
+}
+
+.dmImportDialog .sapMDialogScrollCont {
+  padding: 0 !important;
+}
+
+.dmImportDialog .sapMDialogSubHeader,
+.dmImportDialog .sapMDialogHeader {
+  padding: 0 !important;
+}
+
+/* Header look */
+.dmImportHeaderBar {
+  background: #f5f3ff !important;      /* بنفسجي فاتح */
+  border-bottom: 1px solid #ebe7ff;
+}
+
+.dmImportHeaderLeft {
+  gap: 0.75rem;
+  padding: 0.75rem 0.75rem;
+}
+
+.dmImportHeaderText { padding-left: 0.25rem; }
+
+.dmImportTitle {
+  font-weight: 700 !important;
+}
+
+.dmImportSubTitle {
+  color: #6b6b6b !important;
+}
+
+.dmImportCloseBtn .sapMBtnInner {
+  border: none !important;
+}
+
+/* Content padding */
+.dmImportContent {
+  padding: 1.25rem 1.5rem 1.5rem 1.5rem;
+}
+
+/* Drop zone card */
+.dmDropZone {
+  background: #ffffff;
+  border-radius: 1.25rem;
+  padding: 0;
+}
+
+.dmDropInner {
+  border: 2px dashed #d1d5db;
+  border-radius: 1.25rem;
+  background: #fafafa;
+  height: 18rem;                 /* ✅ يعطي نفس مساحة الدراج/دروب */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.dmDropIcon {
+  font-size: 2.4rem !important;
+  color: #6b7280 !important;
+}
+
+.dmDropTitle {
+  font-weight: 700 !important;
+}
+
+.dmDropHintRow { gap: 0.35rem; }
+
+.dmDropHint {
+  color: #6b6b6b !important;
+}
+
+.dmDropLink .sapMLnk {
+  color: #2563eb !important;
+  font-weight: 600;
+}
+
+/* Footer buttons */
+.dmImportCancelBtn .sapMBtnInner {
+  border-radius: 0.8rem !important;
+  padding: 0 1.25rem !important;
+  height: 2.6rem !important;
+}
+
+.dmImportPrimaryBtn .sapMBtnInner {
+  border-radius: 0.8rem !important;
+  padding: 0 1.25rem !important;
+  height: 1.6rem !important;
+  background: #a78bfa !important; /* بنفسجي مثل الصورة */
+  border: none !important;
+}
+
+.dmImportPrimaryBtn .sapMBtnInner.sapMBtnDisabled {
+  opacity: 0.55;
+}
+/* ===== Fix header height + file icon ===== */
+.dmImportHeaderBar {
+  background: #f5f3ff !important;
+  border-bottom: 1px solid #ebe7ff;
+  min-height: 4.25rem;                 /* ✅ وسّع الهيدر */
+}
+
+.dmImportHeaderLeft {
+  gap: 0.75rem;
+  padding: 0.9rem 1rem !important;     /* ✅ مساحة أكثر للهيدر */
+}
+
+.dmImportHeaderFileIcon {
+  font-size: 1.6rem !important;        /* ✅ شكل ملف */
+  color: #7c3aed !important;
+  background: #ede9fe;
+  border-radius: 0.9rem;
+  padding: 0.65rem;
+}
+
+/* ===== Reduce huge bottom space + adjust drop area ===== */
+.dmImportDialog .sapMDialogSection {
+  padding: 0 !important;
+}
+
+.dmImportContent {
+  padding: 1rem 1.25rem 0.75rem 1.25rem !important; /* ✅ أقل تحت */
+}
+
+.dmDropInner {
+  height: 15.5rem !important;          /* ✅ قللي ارتفاع الـ drop zone */
+}
+
+/* (اختياري) قللي مسافة الفوتر شوي */
+.dmImportDialog .sapMDialogFooter {
+  padding-top: 0.25rem !important;
+  padding-bottom: 0.75rem !important;
+}
+/* ===== Import Dialog sizing & header readability ===== */
+.dmImportDialog .sapMDialogScrollCont,
+.dmImportDialog .sapMDialogScroll {
+  height: auto !important; /* يمنع الفراغ الزايد */
+}
+
+.dmImportDialog .dmImportHeaderBar {
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem; /* يخلي الهيدر أوضح */
+}
+
+.dmImportDialog .dmImportHeaderLeft {
+  gap: 0.9rem;
+}
+
+.dmImportDialog .dmImportHeaderFileIcon {
+  font-size: 1.6rem;
+  padding: 0.6rem;
+  border-radius: 0.9rem;
+  background: #efe9ff; /* بنفسجي فاتح */
+  color: #6d28d9;
+}
+
+.dmImportDialog .dmImportTitle {
+  margin: 0;
+}
+
+.dmImportDialog .dmImportSubTitle {
+  margin-top: 0.15rem;
+  opacity: 0.85;
+}
+
+/* Dropzone أقل ارتفاع عشان ما يصير تحت فراغ كبير */
+.dmImportDialog .dmDropZone {
+  padding: 1.3rem 1.3rem;
+}
+
+.dmImportDialog .dmDropInner {
+  padding: 2.2rem 1rem;
+}
+/* ===== Import Dialog Header - FIX ===== */
+.dmImportDialog .sapMDialogTitle,
+.dmImportDialog .sapMBar {
+  min-height: unset !important;
+}
+
+.dmImportDialog .dmImportHeaderBar {
+  background: #f5f3ff;
+  padding: 0.9rem 1.5rem !important; /* ⬅️ تقليل الارتفاع */
+}
+
+.dmImportDialog .dmImportHeaderLeft {
+  gap: 0.75rem;
+}
+
+.dmImportDialog .dmImportTitle {
+  color: #1f2937;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.dmImportDialog .dmImportSubTitle {
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin-top: 0.15rem;
+}
+/* ===== Import Button FIX ===== */
+.dmImportPrimaryBtn .sapMBtnInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.6rem;
+}
+
+.dmImportPrimaryBtn .sapMBtnContent {
+  line-height: 1;
+  font-weight: 600;
+}
+
+/* حتى لو الزر disabled يكون واضح */
+.dmImportPrimaryBtn.sapMBtnDisabled .sapMBtnInner {
+  background-color: #ddd6fe !important;
+  color: #6d28d9 !important;
+}/* ================= IMPORT DIALOG HEADER ONLY (FIX) ================= */
+/* الهدف: الهيدر يصير واضح وما يأكل النص */
+.dmImportDialog .dmImportHeaderBar,
+.dmImportDialog .dmImportHeaderBar .sapMBarPH {
+  padding: 1rem 1.5rem !important;     /* وسّع الهيدر */
+  min-height: 4.8rem !important;       /* يعطي مساحة كفاية */
+  display: flex !important;
+  align-items: center !important;
+}
+
+.dmImportDialog .dmImportHeaderLeft {
+  gap: 0.9rem !important;
+  align-items: center !important;
+}
+
+/* خلي النص يطلع كامل */
+.dmImportDialog .dmImportHeaderText {
+  overflow: visible !important;
+}
+
+.dmImportDialog .dmImportTitle {
+  margin: 0 !important;
+  line-height: 1.35 !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: #1f2937 !important;
+}
+
+.dmImportDialog .dmImportSubTitle {
+  margin-top: 0.2rem !important;
+  line-height: 1.25 !important;
+  font-size: 0.92rem !important;
+  color: #6b7280 !important;
+  opacity: 1 !important;
+}/* ===== FIX Import Dialog Header ONLY ===== */
+.dmImportDialog .dmImportHeaderBar {
+  background: #f5f3ff !important;
+  border-bottom: 1px solid #ebe7ff;
+  min-height: 5rem;              /* ⬅️ أهم سطر: يوسّع الهيدر */
+  padding: 1rem 1.5rem !important;
+  box-sizing: border-box;
+}
+
+.dmImportDialog .dmImportHeaderLeft {
+  align-items: flex-start;       /* ⬅️ يمنع أكل النص */
+  gap: 0.75rem;
+}
+
+.dmImportDialog .dmImportHeaderText {
+  padding-top: 0.15rem;          /* ⬅️ ينزل النص شوي */
+}
+
+.dmImportDialog .dmImportTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;              /* ⬅️ مهم عشان ما ينقص */
+  margin: 0;
+  color: #1f2937;
+}
+
+.dmImportDialog .dmImportSubTitle {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin-top: 0.2rem;
+  color: #6b7280;
+}/* ===== FIX: Import Dialog header text still clipped (SAP Bar internal height) ===== */
+.dmImportDialog .dmImportHeaderBar{
+  overflow: visible !important;
+}
+
+/* SAP Bar "placeholder" يحجز ارتفاع ثابت ويقص الكلام */
+.dmImportDialog .dmImportHeaderBar .sapMBarPH{
+  height: auto !important;
+  min-height: 5rem !important;
+}
+
+/* حاويات الـ Bar أحياناً تكون height ثابت */
+.dmImportDialog .dmImportHeaderBar .sapMBarContainer,
+.dmImportDialog .dmImportHeaderBar .sapMBarLeft,
+.dmImportDialog .dmImportHeaderBar .sapMBarRight,
+.dmImportDialog .dmImportHeaderBar .sapMBarMiddle{
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* خلّي النص يلف طبيعي وما ينقص */
+.dmImportDialog .dmImportHeaderText .sapMTitle,
+.dmImportDialog .dmImportHeaderText .sapMText{
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.35 !important;
+}
+
+
+
+/* ===== FORCE header text to be tight (REAL FIX) ===== */
+
+/* شيل أي height أو padding SAP حاطته */
+.dmImportDialog .sapMBar {
+  min-height: auto !important;
+  height: auto !important;
+}
+
+/* VBox اللي فيها العنوان */
+.dmImportDialog .dmImportHeaderText {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Title (SAP يحط margin-bottom داخلي) */
+.dmImportDialog .dmImportTitle.sapMTitle {
+  margin-bottom: -0.35rem !important; /* 🔥 هذا السر */
+  line-height: 0 !important;
+}
+
+/* Subtitle */
+.dmImportDialog .dmImportSubTitle {
+  margin: 0 !important;
+  line-height: 0 !important;
+}
+/* ===== Create Donor Dialog (SAFE & SCOPED) ===== */
+.dmCreateDonorDialog .sapMDialogSection {
+  padding: 1.25rem 1.5rem;
+}
+
+.dmCreateDonorDialog .sapMDialogFooter {
+  padding: 0.75rem 1.5rem;
+}
+
+.dmCreateDonorDialog .sapMLabel {
+  font-weight: 600;
+}
+
+.dmCreateDonorDialog .sapMInputBase {
+  border-radius: 0.75rem;
+}
+
+/* Grid spacing */
+.dmCreateDonorDialog .sapUiFormResGridCont {
+  gap: 1rem;
+}
+
+/* Primary button */
+.dmCreateDonorDialog .sapMBtnEmphasized .sapMBtnInner {
+  border-radius: 0.75rem;
+  height: 2.6rem;
+  padding: 0 1.4rem;
+}
+
+/* Cancel button */
+.dmCreateDonorDialog .sapMBtnTransparent .sapMBtnInner {
+  border-radius: 0.75rem;
+}
+/* ================= CREATE DIALOG (SCOPED) ================= */
+.dmCreateDialog .sapMDialogHeader,
+.dmCreateDialog .sapMDialogSubHeader{
+  padding: 0 !important;
+}
+
+/* خليه أعلى/أوسع مثل import */
+.dmCreateDialog .dmCreateHeaderBar,
+.dmCreateDialog .dmCreateHeaderBar .sapMBarPH{
+  background: #f5f3ff !important;
+  border-bottom: 1px solid #ebe7ff !important;
+  min-height: 5rem !important;
+  height: auto !important;
+  padding: 1rem 1.5rem !important;
+  box-sizing: border-box;
+  overflow: visible !important;
+}
+
+.dmCreateDialog .dmCreateHeaderLeft{
+  gap: 0.9rem !important;
+  align-items: center !important;
+}
+
+.dmCreateDialog .dmCreateHeaderIcon{
+  background: #ede9fe;
+  border-radius: 0.9rem;
+  padding: 0.55rem;
+}
+
+/* عنوان/وصف أوضح */
+.dmCreateDialog .dmCreateTitle{
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+}
+
+.dmCreateDialog .dmCreateSubTitle{
+  color: #6b7280 !important;
+  margin-top: 0.15rem !important;
+  line-height: 1.25 !important;
+}
+
+/* ================= Donor Type Cards ================= */
+.dmTypeCardsRow{
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.dmTypeCardTile{
+  width: 18rem;
+  border-radius: 1.25rem !important;
+  border: 2px solid #e5e7eb !important;
+  background: #ffffff !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+/* محتوى الكارد */
+.dmTypeCardInner{
+  padding: 1.2rem 1rem;
+  gap: 0.35rem;
+}
+
+.dmTypeCardIcon{
+  font-size: 1.4rem !important;
+  color: #6d28d9 !important;
+  background: #efe9ff;
+  border-radius: 0.9rem;
+  padding: 0.6rem;
+}
+
+.dmTypeCardTitle{
+  font-weight: 700 !important;
+}
+
+.dmTypeCardSub{
+  color: #6b7280 !important;
+}
+
+/* Selected card (نضيف/نحذف كلاس من الكنترولر) */
+.dmTypeCardTile.dmSelectedTile{
+  border-color: #8b5cf6 !important;
+  background: #f5f3ff !important;
+}
+
+/* ================= Bottom row alignment ================= */
+.dmTypeBottomRow{
+  margin-top: 0.75rem;
+  gap: 1rem;
+}
+
+.dmHniBox{
+  margin-top: 1.25rem; /* يخليه نفس خط الـ select تقريباً */
+}
+
+.dmRoleBox{
+  min-width: 16rem;
+}
+/* ===== Donor Type cards spacing (HBox ما يدعم gap دائماً) ===== */
+.dmTypeCardTile{
+  margin-right: 1.25rem;   /* يعطي مسافة بين الكاردين */
+  margin-bottom: 1rem;     /* لو صار Wrap */
+}
+.dmTypeCardsRow .dmTypeCardTile:last-child{
+  margin-right: 0;
+}
+
+/* ===== Bottom row under cards ===== */
+.dmTypeBottomRow{
+  margin-top: 0.5rem;
+  width: fit-content;      /* ما يتمدد لآخر الديالوق */
+}
+
+.dmHniBox{
+  margin-right: 3rem;      /* مسافة بين HNI و Role */
+}
+
+/* Role cluster */
+.dmRoleWrap{
+  gap: 0.5rem;
+}
+.dmRoleLabel{
+  margin-right: 0.25rem;
+}
+
+/* ===== Donor Type Cards + Bottom Row (TAB3 only) ===== */
+.dmTypeCardsRow{
+  margin-top: 0.75rem;
+}
+
+.dmTypeCardTile{
+  width: 18rem;
+  height: 9.5rem;
+  border-radius: 1rem;
+  margin-right: 1.25rem;   /* بدل gap */
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+/* آخر كارد لا ياخذ margin يمين */
+.dmTypeCardsRow .dmTypeCardTile:last-child{
+  margin-right: 0;
+}
+
+.dmTypeCardInner{
+  height: 100%;
+  gap: 0.35rem;
+}
+
+.dmTypeCardIcon{
+  font-size: 1.6rem !important;
+  opacity: 0.85;
+}
+
+.dmTypeCardTitle{
+  font-weight: 700 !important;
+}
+
+.dmTypeCardSub{
+  color: #6b6b6b !important;
+}
+
+/* تحت الكاردز */
+.dmTypeBottomRow{
+  margin-top: 0.5rem;
+  width: fit-content;     /* ما يطير Role لآخر اليمين */
+}
+
+.dmHniBox{
+  margin-right: 3rem;
+}
+
+.dmRoleWrap{
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.dmRoleLabel{
+  margin-right: 0.25rem;
+}
+/* ===== FIX: spacing بين كاردز GenericTile داخل Donor Type ===== */
+.dmTypeCardsRow {
+  padding-right: 0.5rem;          /* نفس */
+}
+
+.dmTypeCardsRow .sapMGT {
+  margin-right: 1.25rem !important;
+  margin-bottom: 1rem !important;
+}
+
+.dmTypeCardsRow .sapMGT:last-child {
+  margin-right: 0 !important;
+}
+
+/* (اختياري) لو لسا لاصق بسبب wrap */
+.dmTypeCardsRow {
+  row-gap: 1rem;                  /* يدعم لو صار wrap */
+  column-gap: 1.25rem;            /* بعض الثيمات تدعمه */
+}
+/* ================== FIX IMPORT DIALOG HEADER (FINAL & SAFE) ================== */
+
+/* امنعي أي CSS عام من التأثير */
+.dmImportDialog .sapMDialogHeader,
+.dmImportDialog .sapMDialogSubHeader {
+  padding: 0 !important;
+}
+
+/* الهيدر نفسه */
+.dmImportDialog .dmImportHeaderBar {
+  background: #f5f3ff !important;
+  border-bottom: 1px solid #ebe7ff !important;
+  min-height: 4.5rem !important;
+  height: auto !important;
+  padding: 0.9rem 1.25rem !important;
+  box-sizing: border-box;
+}
+
+/* Bar Placeholder (SAP يحجز ارتفاع) */
+.dmImportDialog .dmImportHeaderBar .sapMBarPH {
+  height: auto !important;
+  min-height: 4.5rem !important;
+}
+
+/* محتوى الهيدر */
+.dmImportDialog .dmImportHeaderLeft {
+  align-items: center !important;
+  gap: 0.75rem !important;
+}
+
+/* أيقونة الملف */
+.dmImportDialog .dmImportHeaderFileIcon {
+  font-size: 1.6rem !important;
+  background: #ede9fe;
+  border-radius: 0.9rem;
+  padding: 0.6rem;
+  color: #6d28d9 !important;
+}
+
+/* العنوان */
+.dmImportDialog .dmImportTitle {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  margin: 0 !important;
+}
+
+/* الوصف */
+.dmImportDialog .dmImportSubTitle {
+  font-size: 0.9rem !important;
+  line-height: 1.35 !important;
+  margin-top: 0.15rem !important;
+  color: #6b7280 !important;
+}
+
+/* زر الإغلاق */
+.dmImportDialog .dmImportCloseBtn .sapMBtnInner {
+  border: none !important;
+}
+/* ================== CREATE DONOR DIALOG HEADER (SAFE) ================== */
+
+/* نشيل أي padding افتراضي للهيدر داخل هذا الديالوق فقط */
+.dmCreateDialog .sapMDialogHeader,
+.dmCreateDialog .sapMDialogSubHeader{
+  padding: 0 !important;
+}
+
+/* Bar + Placeholder عشان الهيدر يصير اوسع وما يقص */
+.dmCreateDialog .dmCreateHeaderBar,
+.dmCreateDialog .dmCreateHeaderBar .sapMBarPH{
+  background: #f5f3ff !important;
+  border-bottom: 1px solid #ebe7ff !important;
+  min-height: 5.2rem !important;          /* ✅ وسّع الهيدر */
+  height: auto !important;
+  padding: 1rem 1.5rem !important;        /* ✅ مساحة داخلية */
+  box-sizing: border-box;
+  overflow: visible !important;
+}
+
+/* ترتيب محتوى الهيدر */
+.dmCreateDialog .dmCreateHeaderLeft{
+  gap: 0.85rem !important;
+  align-items: center !important;
+}
+
+/* الأيقونة (Avatar) */
+.dmCreateDialog .dmCreateHeaderIcon{
+  background: #ede9fe !important;
+  border-radius: 0.95rem !important;
+  padding: 0.55rem !important;
+}
+
+/* نص العنوان/الوصف */
+.dmCreateDialog .dmCreateHeaderText{
+  overflow: visible !important;
+}
+
+.dmCreateDialog .dmCreateTitle{
+  font-size: 1.2rem !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+}
+
+.dmCreateDialog .dmCreateSubTitle{
+  color: #6b7280 !important;
+  font-size: 0.92rem !important;
+  line-height: 1.25 !important;
+  margin-top: 0.15rem !important;
+}
+
+/* زر الإغلاق */
+.dmCreateDialog .dmCreateCloseBtn .sapMBtnInner{
+  border: none !important;
+}
+/* ================== CREATE DONOR HEADER FIX (TEXT + ICONS) ================== */
+
+/* 1) فكّ القص من Bar containers داخل Create Dialog فقط */
+.dmCreateDialog .dmCreateHeaderBar{
+  overflow: visible !important;
+}
+
+.dmCreateDialog .dmCreateHeaderBar .sapMBarPH,
+.dmCreateDialog .dmCreateHeaderBar .sapMBarContainer,
+.dmCreateDialog .dmCreateHeaderBar .sapMBarLeft,
+.dmCreateDialog .dmCreateHeaderBar .sapMBarMiddle,
+.dmCreateDialog .dmCreateHeaderBar .sapMBarRight{
+  height: auto !important;
+  min-height: 5.2rem !important;
+  overflow: visible !important;
+}
+
+/* 2) خلي النص يبان ويلف (بدون قص) */
+.dmCreateDialog .dmCreateHeaderText .sapMTitle,
+.dmCreateDialog .dmCreateHeaderText .sapMText{
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+.dmCreateDialog .dmCreateTitle{
+  color: #111827 !important;
+  font-size: 1.2rem !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+}
+
+.dmCreateDialog .dmCreateSubTitle{
+  color: #6b7280 !important;
+  font-size: 0.95rem !important;
+  line-height: 1.25 !important;
+  margin-top: 0.15rem !important;
+}
+
+/* 3) توحيد شكل الأيقونة (الهيدر + الكاردز) */
+.dmCreateDialog .dmCreateHeaderIcon .sapFAvatarInitialsHolder,
+.dmCreateDialog .dmCreateHeaderIcon .sapFAvatarIcon{
+  color: #6d28d9 !important;          /* بنفسجي واضح */
+}
+
+.dmCreateDialog .dmCreateHeaderIcon{
+  background: #efe9ff !important;
+  border-radius: 1rem !important;
+}
+
+/* أيقونة الكاردز */
+.dmCreateDialog .dmTypeCardIcon{
+  color: #6d28d9 !important;
+  background: #efe9ff !important;
+  border-radius: 1rem !important;
+  padding: 0.65rem !important;
+  font-size: 1.6rem !important;
+}
+
+/* (اختياري) لو الأيقونة داخل الهيدر صغيرة/باهتة */
+.dmCreateDialog .dmCreateHeaderIcon{
+  width: 3rem !important;
+  height: 3rem !important;
+}
+/* ================= FIX ICON CLIPPING (HEADER + CARDS) ================= */
+
+/* 1) امنعي قص الأيقونات داخل الهيدر */
+.dmCreateDialog .dmCreateHeaderBar,
+.dmCreateDialog .dmCreateHeaderBar * {
+  overflow: visible !important;
+}
+
+/* Avatar container */
+.dmCreateDialog .dmCreateHeaderIcon {
+  width: 3.2rem !important;
+  height: 3.2rem !important;
+  min-width: 3.2rem !important;
+  min-height: 3.2rem !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #efe9ff !important;
+  border-radius: 1rem !important;
+}
+
+/* أيقونة داخل Avatar */
+.dmCreateDialog .dmCreateHeaderIcon .sapFAvatarIcon,
+.dmCreateDialog .dmCreateHeaderIcon .sapFAvatarInitialsHolder {
+  font-size: 1.4rem !important;
+  line-height: 1 !important;
+  color: #6d28d9 !important;
+}
+
+
+/* ================= FIX CARD ICON CLIPPING ================= */
+
+.dmCreateDialog .dmTypeCardInner {
+  overflow: visible !important;
+}
+
+.dmCreateDialog .dmTypeCardIcon {
+  font-size: 1.8rem !important;
+  line-height: 1 !important;
+  color: #6d28d9 !important;
+  background: #efe9ff !important;
+  padding: 0.75rem !important;
+  border-radius: 1rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* ===== FIX: Card icon clipping (GenericTile) ===== */
+.dmTypeCardTile,
+.dmTypeCardTile .sapMGTContent,
+.dmTypeCardTile .sapMGTSubHdrTxt,
+.dmTypeCardTile .sapMGTHdrTxt {
+  overflow: visible !important;
+}
+
+/* الحاوية الداخلية */
+.dmTypeCardInner {
+  padding-top: 1.6rem !important;
+  padding-bottom: 1.4rem !important;
+  min-height: 10.5rem; /* يعطي مساحة مريحة للأيقونة */
+}
+
+/* الأيقونة نفسها */
+.dmTypeCardIcon {
+  font-size: 2.1rem !important;
+  padding: 0.85rem !important;
+  border-radius: 1.1rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+/* ===== Card size balance ===== */
+.dmTypeCardTile {
+  width: 20rem !important;   /* كان 18 */
+  height: 11.5rem !important;
+  border-radius: 1.4rem !important;
+}
+/* ===== FINAL FIX (ID scoped) ===== */
+
+.sapMDialog[id*="createDonorDialog"] .dmTypeCardTile.sapMGT {
+  width: 24rem;
+  height: 14rem;
+  margin-right: 3rem;
+  margin-bottom: 2.5rem;
+  border-radius: 1.25rem;
+}
+
+/* تمديد كل طبقات GenericTile */
+.sapMDialog[id*="createDonorDialog"] .sapMGTContent,
+.sapMDialog[id*="createDonorDialog"] .sapMGTTileCnt,
+.sapMDialog[id*="createDonorDialog"] .sapMGTOneByOne {
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* VBox الداخلي */
+.sapMDialog[id*="createDonorDialog"] .dmTypeCardInner {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.75rem;
+  height: 100% !important;
+}
+
+/* أيقونة */
+.sapMDialog[id*="createDonorDialog"] .dmTypeCardIcon {
+  font-size: 1.8rem !important;
+  background: #efe9ff;
+  color: #6d28d9 !important;
+  border-radius: 1.1rem;
+  padding: 1rem;
+}
+/* ===== Donor Type Cards (FINAL FIX) ===== */
+.dmTypeCardsRow {
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.dmTypeCard {
+  border-radius: 1.5rem;
+  background: #ffffff;
+  box-shadow: 0 18px 36px rgba(15,23,42,.08);
+  cursor: pointer;
+  margin-right: 3rem;   /* مسافة واضحة بين الكاردز */
+}
+
+.dmTypeCardInner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* 🔥 التوسيط الحقيقي */
+  gap: 0.6rem;
+}
+
+.dmTypeCardIcon {
+  font-size: 3.2rem;       /* أيقونة واضحة */
+  background: #efe9ff;
+  color: #6d28d9;
+  border-radius: 1.3rem;
+  padding: 1.1rem;
+}

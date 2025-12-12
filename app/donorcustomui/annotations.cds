@@ -1,0 +1,1 @@
+using deelSrv as service from '../../srv/service';
