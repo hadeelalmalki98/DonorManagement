@@ -17,6 +17,10 @@ entity Donor : cuid, managed {
   updatedAt: Timestamp;
   tier: Association to Tier;
   donorPersona: Association to DonorPersona;
+    stateProvince: String(50);
+  postalCode: String(20);
+  address: String(255);
+
 }
 
 entity Donation : cuid, managed {

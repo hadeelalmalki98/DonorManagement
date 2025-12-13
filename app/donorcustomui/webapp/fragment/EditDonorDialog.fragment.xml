@@ -1,0 +1,70 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:f="sap.ui.layout.form">
+
+  <Dialog
+    id="editDonorDialog"
+    title="Edit Donor"
+    contentWidth="42rem"
+    draggable="true"
+    resizable="false"
+    verticalScrolling="true">
+
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <f:SimpleForm
+          editable="true"
+          layout="ResponsiveGridLayout"
+          labelSpanXL="4"
+          labelSpanL="4"
+          labelSpanM="4"
+          labelSpanS="12"
+          adjustLabelSpan="false"
+          emptySpanXL="0"
+          emptySpanL="0"
+          emptySpanM="0"
+          emptySpanS="0"
+          columnsXL="2"
+          columnsL="2"
+          columnsM="1"
+          singleContainerFullSize="false">
+
+          <Label text="First Name"/>
+          <Input value="{edit>/firstName}" />
+
+          <Label text="Last Name"/>
+          <Input value="{edit>/lastName}" />
+
+          <Label text="Email"/>
+          <Input value="{edit>/email}" type="Email" />
+
+          <Label text="Phone"/>
+          <Input value="{edit>/phone}" />
+
+          <Label text="Country"/>
+          <Input value="{edit>/country}" />
+
+          <Label text="City"/>
+          <Input value="{edit>/city}" />
+
+          <Label text="Donor Type"/>
+          <Input value="{edit>/donorType}" placeholder="e.g. Supporter / Advocate / HNI" />
+
+          <Label text="HNI"/>
+          <Switch state="{edit>/hni}" />
+
+        </f:SimpleForm>
+      </VBox>
+    </content>
+
+    <beginButton>
+      <Button text="Save" type="Emphasized" press=".onEditSaveDonor"/>
+    </beginButton>
+
+    <endButton>
+      <Button text="Cancel" type="Transparent" press=".onEditCloseDialog"/>
+    </endButton>
+
+  </Dialog>
+</core:FragmentDefinition>

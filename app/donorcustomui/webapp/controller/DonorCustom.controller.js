@@ -1,5 +1,6 @@
 sap.ui.define([
   "sap/ui/core/mvc/Controller",
+  "sap/ui/core/Core",
   "sap/ui/model/Filter",
   "sap/ui/model/FilterOperator",
   "sap/ui/core/Fragment",
@@ -7,6 +8,7 @@ sap.ui.define([
   "sap/m/MessageToast"
 ], function (
   Controller,
+  Core,
   Filter,
   FilterOperator,
   Fragment,
@@ -18,43 +20,119 @@ sap.ui.define([
   return Controller.extend("com.deel.donor.donorcustomui.controller.DonorCustom", {
 
     onInit: function () {
-      this._oList = this.byId("donorList");
-      this._oBinding = this._oList && this._oList.getBinding("items");
-
+      // view model
       this.getView().setModel(new JSONModel({
-        excelFileSelected: false
+        excelFileSelected: false,
+        totalCount: 0,
+        activeCount: 0,
+        shownCount: 0
       }), "view");
 
+      // create model (✅ updated with new location fields)
       this.getView().setModel(new JSONModel({
         firstName: "",
         lastName: "",
         email: "",
         phone: "",
+
         country: "",
-        state: "",
+        stateProvince: "",
         city: "",
         postalCode: "",
         address: "",
+
         donorType: "",
-        hni: false,
-        role: ""
+        hni: false
       }), "create");
     },
 
     onAfterRendering: function () {
-      if (!this._oBinding && this._oList) {
-        this._oBinding = this._oList.getBinding("items");
+      this._oList = this.byId("donorList");
+      this._oBinding = this._oList && this._oList.getBinding("items");
+
+      if (this._oBinding && !this._bCountsAttached) {
+        this._bCountsAttached = true;
+
+        if (this._oBinding.attachChange) {
+          this._oBinding.attachChange(this._updateShownCount.bind(this));
+        }
+        if (this._oBinding.attachDataReceived) {
+          this._oBinding.attachDataReceived(this._updateShownCount.bind(this));
+        }
+
+        this._scheduleShownCountUpdate();
       }
+
+      this._updateAllCounts();
     },
 
-    formatAvatarInitials: function (sName) {
-      if (!sName) { return ""; }
-      var aParts = sName.trim().split(/\s+/);
-      if (aParts.length === 1) {
-        return aParts[0].substring(0, 2).toUpperCase();
-      }
-      return (aParts[0].charAt(0) + aParts[1].charAt(0)).toUpperCase();
+    /* ================= HELPERS ================= */
+
+    _getMainModelName: function () {
+      return this.getView().getModel("donor") ? "donor" : undefined;
     },
+
+    /* ================= FORMATTERS ================= */
+
+    formatDisplayName: function (name, email) {
+      var n = (name || "").trim();
+      if (n) { return n; }
+      if (email) { return String(email).split("@")[0]; }
+      return "";
+    },
+
+    formatAvatarInitials: function (name, email) {
+      var n = (name || "").trim();
+      if (n) {
+        var p = n.split(/\s+/);
+        if (p.length >= 2) { return (p[0][0] + p[1][0]).toUpperCase(); }
+        return p[0].substring(0, 2).toUpperCase();
+      }
+      if (email) { return String(email).substring(0, 2).toUpperCase(); }
+      return "";
+    },
+
+    /* ================= NAVIGATION ================= */
+
+    onDonorItemPress: function (oEvent) {
+      var sModelName = this._getMainModelName();
+
+      var oListItem = oEvent.getParameter && oEvent.getParameter("listItem");
+      var oCtx = oListItem && oListItem.getBindingContext && oListItem.getBindingContext(sModelName);
+
+      if (!oCtx) {
+        var oTarget = (oEvent.getSource && oEvent.getSource()) ||
+          (Core && Core.getCurrentControl && Core.getCurrentControl());
+
+        var oWalk = oTarget;
+        while (oWalk && !oCtx) {
+          if (oWalk.getBindingContext) {
+            oCtx = oWalk.getBindingContext(sModelName);
+          }
+          oWalk = oWalk.getParent && oWalk.getParent();
+        }
+      }
+
+      if (!oCtx) {
+        MessageToast.show("No context found on row");
+        return;
+      }
+
+      var sPath = oCtx.getPath && oCtx.getPath();
+      if (!sPath) {
+        MessageToast.show("No path found");
+        return;
+      }
+
+      this.getOwnerComponent().getRouter().navTo("RouteDonorDetail", {
+        ID: encodeURIComponent(sPath)
+      });
+    },
+
+    /* ================= FILTERS ================= */
+
+    onSearchDonors: function () { this._applyFilters(); },
+    onStatusChange: function () { this._applyFilters(); },
 
     _applyFilters: function () {
       if (!this._oBinding) {
@@ -65,6 +143,7 @@ sap.ui.define([
 
       var sQuery = (this.byId("searchField") && this.byId("searchField").getValue()) || "";
       var sStatusKey = (this.byId("statusSelect") && this.byId("statusSelect").getSelectedKey()) || "ALL";
+
       var aFilters = [];
 
       if (sQuery) {
@@ -84,37 +163,64 @@ sap.ui.define([
         aFilters.push(new Filter("status", FilterOperator.EQ, "Inactive"));
       }
 
-      this._oBinding.filter(aFilters);
+      this._oBinding.filter(aFilters, "Application");
+      this._scheduleShownCountUpdate();
     },
 
-    onSearchDonors: function () { this._applyFilters(); },
-    onStatusChange: function () { this._applyFilters(); },
+    /* ================= COUNTS ================= */
 
-    /* =========================
-       ✅ Helper (SAFE)
-       ========================= */
+    _scheduleShownCountUpdate: function () {
+      clearTimeout(this._tShown);
+      this._tShown = setTimeout(function () {
+        this._updateShownCount();
+      }.bind(this), 150);
+    },
+
+    _updateShownCount: function () {
+      try {
+        if (!this._oBinding) { return; }
+
+        var iShown = this._oBinding.getLength();
+        if (iShown < 0) {
+          this._scheduleShownCountUpdate();
+          return;
+        }
+
+        this.getView().getModel("view").setProperty("/shownCount", iShown);
+      } catch (e) {
+        // ignore
+      }
+    },
+
+    _updateAllCounts: function () {
+      var sModelName = this._getMainModelName();
+      var oModel = sModelName ? this.getView().getModel(sModelName) : this.getView().getModel();
+      var oViewModel = this.getView().getModel("view");
+      if (!oModel || !oModel.bindContext) { return; }
+
+      oModel.bindContext("/Donor/$count").requestObject().then(function (v) {
+        oViewModel.setProperty("/totalCount", Number(v) || 0);
+      }).catch(function () {});
+
+      var sActiveCountPath = "/Donor/$count?$filter=" + encodeURIComponent("status eq 'Active'");
+      oModel.bindContext(sActiveCountPath).requestObject().then(function (v) {
+        oViewModel.setProperty("/activeCount", Number(v) || 0);
+      }).catch(function () {});
+    },
+
+    /* ================= DIALOG HELPERS ================= */
+
     _getDialogById: function (sLocalId) {
-      // 1) try normal byId (works when id is prefixed correctly)
-      var oDlg = this.byId(sLocalId);
-      if (oDlg) { return oDlg; }
-
-      // 2) try global core lookup with prefixed view id
-      var sPrefixed = this.getView().getId() + "--" + sLocalId;
-      return sap.ui.getCore().byId(sPrefixed);
+      return this.byId(sLocalId) || sap.ui.getCore().byId(this.getView().getId() + "--" + sLocalId);
     },
 
     /* ================= CREATE DONOR ================= */
 
-    // ✅ دعم الاسم القديم لو المنيو/الزر في الصفحة الأساسية يستدعيه
     onCreateDonorManually: function () {
-      this.onCreateManual();
-    },
-
-    onCreateManual: function () {
       var oView = this.getView();
 
-      if (!this._pCreateDlg) {
-        this._pCreateDlg = Fragment.load({
+      if (!this._pDialog) {
+        this._pDialog = Fragment.load({
           id: oView.getId(),
           name: "com.deel.donor.donorcustomui.fragment.CreateDonorDialog",
           controller: this
@@ -124,20 +230,22 @@ sap.ui.define([
         });
       }
 
-      this._pCreateDlg.then(function (oDialog) {
+      this._pDialog.then(function (oDialog) {
+        // ✅ reset create model including new location fields
         oView.getModel("create").setData({
           firstName: "",
           lastName: "",
           email: "",
           phone: "",
+
           country: "",
-          state: "",
+          stateProvince: "",
           city: "",
           postalCode: "",
           address: "",
+
           donorType: "",
-          hni: false,
-          role: ""
+          hni: false
         }, true);
 
         oDialog.open();
@@ -150,86 +258,73 @@ sap.ui.define([
     },
 
     onCreateSaveDonor: function () {
-      MessageToast.show("Create Donor (UI only)");
-      this.onCloseCreateDialog();
-    },
+      var oCreate = this.getView().getModel("create").getData();
 
-    onSelectDonorType: function (oEvent) {
-      var oBtn = oEvent.getSource();
-      var sType = "";
+      if (!oCreate.email || !oCreate.phone) {
+        MessageToast.show("Email and Phone are required");
+        return;
+      }
 
-      (oBtn.getCustomData() || []).some(function (oCD) {
-        if (oCD.getKey() === "donorType") {
-          sType = oCD.getValue();
-          return true;
-        }
-        return false;
+      var sName = ((oCreate.firstName || "") + " " + (oCreate.lastName || "")).trim();
+      if (!sName) { sName = String(oCreate.email).split("@")[0]; }
+
+      var oList = this.byId("donorList");
+      var oBinding = oList && oList.getBinding("items");
+      if (!oBinding || !oBinding.create) {
+        MessageToast.show("List is not bound to OData V4");
+        return;
+      }
+
+      // ✅ create donor including new location fields
+      var oContext = oBinding.create({
+        name: sName,
+        email: oCreate.email,
+        phone: oCreate.phone,
+
+        country: oCreate.country,
+        stateProvince: oCreate.stateProvince,
+        city: oCreate.city,
+        postalCode: oCreate.postalCode,
+        address: oCreate.address,
+
+        donorType: oCreate.donorType,
+        isHNI: !!oCreate.hni,
+        status: "Active"
       });
 
-      this.getView().getModel("create").setProperty("/donorType", sType);
-    },
+      oContext.created().then(function () {
+        MessageToast.show("Saved ✅");
+        this.onCloseCreateDialog();
 
-    onCountryChange: function () {},
-    onRoleChange: function () {},
+        var oSF = this.byId("searchField");
+        if (oSF) { oSF.setValue(""); }
+        var oSS = this.byId("statusSelect");
+        if (oSS) { oSS.setSelectedKey("ALL"); }
 
-    /* ================= IMPORT EXCEL ================= */
-
-    // ✅ دعم الاسم القديم لو الزر القديم يناديه
-    onImportDonorsExcel: function () {
-      this.onImportFromExcel();
-    },
-
-    onImportFromExcel: function () {
-      var oView = this.getView();
-
-      if (!this._pImportDlg) {
-        this._pImportDlg = Fragment.load({
-          id: oView.getId(),
-          name: "com.deel.donor.donorcustomui.fragment.ImportExcelDialog",
-          controller: this
-        }).then(function (oDialog) {
-          oView.addDependent(oDialog);
-          return oDialog;
-        });
-      }
-
-      this._pImportDlg.then(function (oDialog) {
-        oView.getModel("view").setProperty("/excelFileSelected", false);
-
-        var oUploader = this.byId("excelUploader"); // هذا غالباً يشتغل بعد ما يفتح الديالوق
-        if (oUploader && oUploader.setValue) {
-          oUploader.setValue("");
+        var p;
+        if (oBinding.requestRefresh) {
+          p = oBinding.requestRefresh();
+        } else if (oBinding.refresh) {
+          oBinding.refresh();
+          p = Promise.resolve();
+        } else {
+          p = Promise.resolve();
         }
 
-        oDialog.open();
-      }.bind(this));
+        Promise.resolve(p).then(function () {
+          this._updateAllCounts();
+          this._scheduleShownCountUpdate();
+        }.bind(this));
+
+      }.bind(this)).catch(function (e) {
+        MessageToast.show("Backend error ❌");
+        // eslint-disable-next-line no-console
+        console.error(e);
+      });
     },
 
-    onCloseImportDialog: function () {
-      // ✅ لا تعتمد على byId فقط
-      var oDialog = this._getDialogById("importExcelDialog");
-      if (oDialog) { oDialog.close(); }
-    },
-
-    onBrowseExcel: function () {
-      var oUploader = this.byId("excelUploader") || sap.ui.getCore().byId(this.getView().getId() + "--excelUploader");
-      if (oUploader && oUploader.openFileDialog) {
-        oUploader.openFileDialog();
-      }
-    },
-
-    onExcelFileChange: function (oEvent) {
-      var aFiles = oEvent.getParameter("files") || [];
-      this.getView().getModel("view").setProperty("/excelFileSelected", aFiles.length > 0);
-
-      if (aFiles[0]) {
-        MessageToast.show("Selected: " + aFiles[0].name);
-      }
-    },
-
-    onImportExcel: function () {
-      MessageToast.show("Import (UI only)");
-      this.onCloseImportDialog();
+    onImportDonorsExcel: function () {
+      MessageToast.show("Import Excel – UI only");
     }
 
   });

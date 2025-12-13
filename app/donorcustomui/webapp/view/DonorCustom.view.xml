@@ -1,161 +1,147 @@
 <mvc:View
-    controllerName="com.deel.donor.donorcustomui.controller.DonorCustom"
-    xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m"
-    xmlns:core="sap.ui.core"
-    xmlns:layout="sap.m">
+  controllerName="com.deel.donor.donorcustomui.controller.DonorCustom"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
 
-    <Page id="DonorPage" showHeader="false" class="dmPage">
-        <VBox width="100%" class="dmPageContent">
+  <Page id="DonorPage" showHeader="false" class="dmPage">
+    <VBox width="100%" class="dmPageContent">
 
-            <!-- Header -->
-            <HBox justifyContent="SpaceBetween" alignItems="Center" class="dmHeaderRow">
-                <VBox>
-                    <Title text="Donors" level="H1" class="dmTitle"/>
-                    <Text text="Manage and track your donor relationships" class="dmSubTitle"/>
-                </VBox>
-
-                <!-- Add Donor (ثابت + Dropdown) -->
-                <MenuButton
-                    id="addDonorMenuBtn"
-                    text="+ Add Donor"
-                    type="Emphasized"
-                    class="dmAddDonorButton">
-
-                    <menu>
-                        <Menu>
-                            <MenuItem
-                                text="Create Manually"
-                                icon="sap-icon://add"
-                                press=".onCreateDonorManually" />
-
-                            <MenuItem
-                                text="Import from Excel"
-                                icon="sap-icon://excel-attachment"
-                                press=".onImportDonorsExcel" />
-                        </Menu>
-                    </menu>
-
-                </MenuButton>
-            </HBox>
-
-            <!-- Search + Filters -->
-            <HBox alignItems="Center" class="dmSearchShell">
-                <SearchField
-                    id="searchField"
-                    placeholder="Search donors by name, email, or phone..."
-                    class="dmSearchField"
-                    search=".onSearchDonors"
-                    liveChange=".onSearchDonors">
-                    <layoutData>
-                        <layout:FlexItemData growFactor="1"/>
-                    </layoutData>
-                </SearchField>
-
-                <Select id="statusSelect" width="10rem" class="dmStatusSelect" change=".onStatusChange">
-                    <items>
-                        <core:Item key="ALL" text="All Status"/>
-                        <core:Item key="ACTIVE" text="Active"/>
-                        <core:Item key="INACTIVE" text="Inactive"/>
-                    </items>
-                </Select>
-
-                <Button icon="sap-icon://filter" type="Transparent" class="dmFilterButton"/>
-            </HBox>
-
-            <!-- KPI Row -->
-            <HBox class="dmKpiRow">
-
-                <VBox class="dmKpiCard">
-                    <HBox alignItems="Center" class="dmKpiCardInner">
-                        <Avatar displayShape="Circle" displaySize="S" icon="sap-icon://customer" class="dmKpiIcon dmKpiIconTotal"/>
-                        <VBox>
-                            <Text text="Total Donors" class="dmKpiLabel"/>
-                            <Title text="{= ${/Donor}.length || 0 }" level="H2" class="dmKpiValue"/>
-                        </VBox>
-                    </HBox>
-                </VBox>
-
-                <VBox class="dmKpiCard">
-                    <HBox alignItems="Center" class="dmKpiCardInner">
-                        <Avatar displayShape="Circle" displaySize="S" icon="sap-icon://group" class="dmKpiIcon dmKpiIconActive"/>
-                        <VBox>
-                            <Text text="Active Donors" class="dmKpiLabel"/>
-                            <Title text="5" level="H2" class="dmKpiValue"/>
-                        </VBox>
-                    </HBox>
-                </VBox>
-
-                <VBox class="dmKpiCard">
-                    <VBox class="dmKpiNoIconBox">
-                        <Text text="Total Received" class="dmKpiLabel"/>
-                        <Title text="$245,700" level="H2" class="dmKpiValue"/>
-                    </VBox>
-                </VBox>
-
-            </HBox>
-
-            <Text text="Showing 5 of 5 donors" class="dmSectionLabel"/>
-
-            <!-- Donor List -->
-            <List id="donorList" items="{/Donor}" inset="false" class="dmDonorList">
-
-                <CustomListItem class="dmDonorListItem">
-                    <HBox width="100%" justifyContent="SpaceBetween" alignItems="Center">
-
-                        <!-- Left -->
-                        <HBox alignItems="Center" class="dmDonorLeft">
-                            <Avatar
-                                displayShape="Circle"
-                                displaySize="M"
-                                backgroundColor="Accent6"
-                                initials="{ path: 'name', formatter: '.formatAvatarInitials' }"
-                                class="dmDonorAvatar"/>
-
-                            <VBox>
-
-                                <!-- Name + Status -->
-                                <HBox alignItems="Center" class="dmDonorNameRow">
-                                    <Text text="{name}" class="dmDonorName"/>
-                                    <ObjectStatus text="{status}" state="Success" class="dmDonorStatusBadge"/>
-                                </HBox>
-
-                                <!-- Email + Phone (سطر واحد + عمود ثابت للجوال) -->
-                                <HBox alignItems="Center" class="dmDonorContactRowOneLine" width="520px">
-
-                                    <!-- Email Column -->
-                                    <HBox alignItems="Center" class="emailCol" width="520px">
-                                        <core:Icon src="sap-icon://email" class="dmDonorIcon"/>
-                                        <Text
-                                            text="{email}"
-                                            wrapping="false"
-                                            maxLines="1"
-                                            class="dmDonorContactText dmEmailText"
-                                            width="280px"/>
-                                    </HBox>
-
-                                    <!-- Phone Column -->
-                                    <HBox alignItems="Center" class="phoneCol" width="200px">
-                                        <core:Icon src="sap-icon://phone" class="dmDonorIcon dmDonorPhoneIcon"/>
-                                        <Text text="{phone}" class="dmDonorContactText" wrapping="false"/>
-                                    </HBox>
-
-                                </HBox>
-
-                            </VBox>
-                        </HBox>
-
-                        <!-- Right -->
-                        <VBox class="dmDonorRight" alignItems="End">
-                            <Text text="{total_donated_amount}" class="dmDonorAmount"/>
-                            <Text text="{total_donations_count} donations" class="dmDonorDonations"/>
-                        </VBox>
-
-                    </HBox>
-                </CustomListItem>
-
-            </List>
-
+      <HBox justifyContent="SpaceBetween" alignItems="Center" class="dmHeaderRow">
+        <VBox>
+          <Title text="Donors" level="H1" class="dmTitle"/>
+          <Text text="Manage and track your donor relationships" class="dmSubTitle"/>
         </VBox>
-    </Page>
+
+        <MenuButton id="addDonorMenuBtn" text="+ Add Donor" type="Emphasized" class="dmAddDonorButton">
+          <menu>
+            <Menu>
+              <MenuItem text="Create Manually" icon="sap-icon://add" press=".onCreateDonorManually" />
+              <MenuItem text="Import from Excel" icon="sap-icon://excel-attachment" press=".onImportDonorsExcel" />
+            </Menu>
+          </menu>
+        </MenuButton>
+      </HBox>
+
+      <HBox alignItems="Center" class="dmSearchShell">
+        <SearchField
+          id="searchField"
+          placeholder="Search donors by name, email, or phone..."
+          class="dmSearchField"
+          search=".onSearchDonors"
+          liveChange=".onSearchDonors">
+          <layoutData>
+            <!-- ✅ بدون layout namespace -->
+            <FlexItemData growFactor="1"/>
+          </layoutData>
+        </SearchField>
+
+        <Select id="statusSelect" width="10rem" class="dmStatusSelect" change=".onStatusChange">
+          <items>
+            <core:Item key="ALL" text="All Status"/>
+            <core:Item key="ACTIVE" text="Active"/>
+            <core:Item key="INACTIVE" text="Inactive"/>
+          </items>
+        </Select>
+
+        <Button icon="sap-icon://filter" type="Transparent" class="dmFilterButton"/>
+      </HBox>
+
+      <HBox class="dmKpiRow">
+        <VBox class="dmKpiCard">
+          <HBox alignItems="Center" class="dmKpiCardInner">
+            <Avatar displayShape="Circle" displaySize="S" icon="sap-icon://customer" class="dmKpiIcon dmKpiIconTotal"/>
+            <VBox>
+              <Text text="Total Donors" class="dmKpiLabel"/>
+              <Title text="{view>/totalCount}" level="H2" class="dmKpiValue"/>
+            </VBox>
+          </HBox>
+        </VBox>
+
+        <VBox class="dmKpiCard">
+          <HBox alignItems="Center" class="dmKpiCardInner">
+            <Avatar displayShape="Circle" displaySize="S" icon="sap-icon://group" class="dmKpiIcon dmKpiIconActive"/>
+            <VBox>
+              <Text text="Active Donors" class="dmKpiLabel"/>
+              <Title text="{view>/activeCount}" level="H2" class="dmKpiValue"/>
+            </VBox>
+          </HBox>
+        </VBox>
+
+        <VBox class="dmKpiCard">
+          <VBox class="dmKpiNoIconBox">
+            <Text text="Total Received" class="dmKpiLabel"/>
+            <Title text="$245,700" level="H2" class="dmKpiValue"/>
+          </VBox>
+        </VBox>
+      </HBox>
+
+      <Text
+        class="dmSectionLabel"
+        text="{= 'Showing ' + ${view>/shownCount} + ' of ' + ${view>/totalCount} + ' donors' }"/>
+
+      <!-- ✅ رجّعنا itemPress كخطة بديلة -->
+      <List
+        id="donorList"
+        items="{/Donor}"
+        inset="false"
+        class="dmDonorList"
+        mode="None"
+        itemPress=".onDonorItemPress">
+
+        <items>
+          <CustomListItem class="dmDonorListItem" type="Active" press=".onDonorItemPress">
+            <HBox width="100%" justifyContent="SpaceBetween" alignItems="Center">
+
+              <HBox alignItems="Center" class="dmDonorLeft">
+                <Avatar
+                  displayShape="Circle"
+                  displaySize="M"
+                  backgroundColor="Accent6"
+                  initials="{
+                    parts: [{path:'name'},{path:'email'}],
+                    formatter: '.formatAvatarInitials'
+                  }"
+                  class="dmDonorAvatar"/>
+
+                <VBox>
+                  <HBox alignItems="Center" class="dmDonorNameRow">
+
+                    <Text
+                      text="{
+                        parts: [{path:'name'},{path:'email'}],
+                        formatter: '.formatDisplayName'
+                      }"
+                      class="dmDonorName"/>
+
+                    <ObjectStatus text="{status}" state="Success" class="dmDonorStatusBadge"/>
+                  </HBox>
+
+                  <HBox alignItems="Center" class="dmDonorContactRowOneLine" width="520px">
+                    <HBox alignItems="Center" class="emailCol" width="520px">
+                      <core:Icon src="sap-icon://email" class="dmDonorIcon"/>
+                      <Text text="{email}" wrapping="false" maxLines="1" class="dmDonorContactText dmEmailText" width="280px"/>
+                    </HBox>
+
+                    <HBox alignItems="Center" class="phoneCol" width="200px">
+                      <core:Icon src="sap-icon://phone" class="dmDonorIcon dmDonorPhoneIcon"/>
+                      <Text text="{phone}" class="dmDonorContactText" wrapping="false"/>
+                    </HBox>
+                  </HBox>
+                </VBox>
+              </HBox>
+
+              <VBox class="dmDonorRight" alignItems="End">
+                <Text text="{totalDonatedAmount}" class="dmDonorAmount"/>
+                <Text text="{totalDonationsCount} donations" class="dmDonorDonations"/>
+              </VBox>
+
+            </HBox>
+          </CustomListItem>
+        </items>
+
+      </List>
+
+    </VBox>
+  </Page>
 </mvc:View>

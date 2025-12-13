@@ -1,8 +1,8 @@
 <mvc:View
-    controllerName="com.deel.donor.donorcustomui.controller.App"
-    xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m"
-    displayBlock="true">
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  controllerName="com.deel.donor.donorcustomui.controller.App">
 
-    <App id="app" />
+  <!-- Root container -->
+  <App id="app"/>
 </mvc:View>

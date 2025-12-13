@@ -1111,3 +1111,84 @@
   border-radius: 1.3rem;
   padding: 1.2rem;
 }
+/* Cards row spacing */
+.dmTypeCardsRow {
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+}
+
+/* Card base */
+.dmTypeCard {
+  position: relative;
+  width: 22rem;              /* نفس الإحساس بالصورة */
+  min-height: 12.5rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  border: 2px solid transparent;
+  padding: 1.25rem;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Responsive: لما تصغر الشاشة */
+@media (max-width: 900px) {
+  .dmTypeCard {
+    width: 100%;
+  }
+}
+
+/* Icon + text inside card */
+.dmTypeCardIcon {
+  font-size: 10.2rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.85;
+}
+
+.dmTypeCardTitle {
+  margin-top: 0.25rem;
+}
+
+.dmTypeCardSub {
+  opacity: 0.7;
+  margin-top: 0.25rem;
+}
+
+/* Radio in bottom center like selection hint */
+.dmTypeCardRadio {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 1rem;
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* Selected style (we will add it from controller) */
+.dmTypeCard.dmSelected {
+  border-color: #5b5fc7; /* بنفس روح البنفسجي */
+  box-shadow: 0 12px 28px rgba(91,95,199,0.18);
+}
+
+/* Bottom row */
+.dmTypeBottomRow {
+  margin-top: 1.25rem;
+  gap: 1rem;
+}
+
+.dmRoleWrap {
+  gap: 0.75rem;
+}
+
+.dmRoleLabel {
+  margin-right: 0.5rem;
+}
+
+.dmHniRow {
+  margin-top: 0.5rem;   /* كان أكبر */
+  padding-left: 0.25rem;
+}
+.dmTypeTile {
+  width: 48%;
+  border-radius: 16px;
+}
+.dmTypeTile { width: 48%; border-radius: 16px; }

@@ -30,7 +30,11 @@
         </contentLeft>
 
         <contentRight>
-          <Button icon="sap-icon://decline" type="Transparent" press=".onCloseCreateDialog" class="dmCreateCloseBtn"/>
+          <Button
+            icon="sap-icon://decline"
+            type="Transparent"
+            press="onCloseCreateDialog"
+            class="dmCreateCloseBtn"/>
         </contentRight>
       </Bar>
     </customHeader>
@@ -94,7 +98,7 @@
                   <f:content>
 
                     <Label text="Country *"/>
-                    <Select selectedKey="{create>/country}" change=".onCountryChange" required="true">
+                    <Select selectedKey="{create>/country}" change="onCountryChange" required="true">
                       <items>
                         <core:Item key="SA" text="Saudi Arabia"/>
                         <core:Item key="US" text="United States"/>
@@ -121,90 +125,77 @@
               </VBox>
             </IconTabFilter>
 
-   <!-- TAB 3: Donor Type -->
-<IconTabFilter text="3  Donor Type" key="TYPE" class="dmCreateTab">
-  <VBox class="dmFormBlock" width="100%">
+            <!-- TAB 3: Donor Type -->
+            <IconTabFilter text="3  Donor Type" key="TYPE" class="dmCreateTab">
+              <VBox class="dmFormBlock" width="100%">
 
-    <Title text="Donor Type *" level="H4" class="dmSectionTitle"/>
+                <HBox justifyContent="Start" alignItems="Center" class="dmSectionHeader">
+                  <Title text="Donor Type *" level="H4" class="dmSectionTitle"/>
+                </HBox>
 
-    <!-- Cards Row -->
-    <HBox class="dmTypeCardsRow" wrap="Wrap" justifyContent="Start" alignItems="Stretch">
+                <!-- Cards Row -->
+                <HBox class="dmTypeCardsRow" wrap="Wrap" justifyContent="Start" alignItems="Stretch">
 
-      <!-- Individual Card -->
-      <GenericTile
-        id="tileIndividual"
-        class="dmTypeCardTile"
-        press=".onSelectDonorType"
-        mode="ContentMode">
-        <customData>
-          <core:CustomData key="donorType" value="INDIVIDUAL"/>
-        </customData>
-        <tileContent>
-          <TileContent>
-            <content>
-              <VBox class="dmTypeCardInner" alignItems="Center" justifyContent="Center">
-                <core:Icon src="sap-icon://person-placeholder" class="dmTypeCardIcon"/>
-                <Title text="Individual" level="H5" class="dmTypeCardTitle"/>
-                <Text text="Personal donor" class="dmTypeCardSub"/>
+                  <!-- Individual Card -->
+                  <VBox
+                    id="cardIndividual"
+                    class="dmTypeCard"
+                    press="onSelectDonorType"
+                    role="button"
+                    tabindex="0">
+                    <customData>
+                      <core:CustomData key="donorType" value="INDIVIDUAL"/>
+                    </customData>
+
+                    <VBox class="dmTypeCardInner" alignItems="Center" justifyContent="Center">
+                      <core:Icon src="sap-icon://person-placeholder" class="dmTypeCardIcon"/>
+                      <Title text="Individual" level="H5" class="dmTypeCardTitle"/>
+                      <Text text="Personal donor" class="dmTypeCardSub"/>
+                    </VBox>
+
+                    <RadioButton
+                      groupName="donorType"
+                      selected="{= ${create>/donorType} === 'INDIVIDUAL' }"
+                      class="dmTypeCardRadio"/>
+                  </VBox>
+
+                  <!-- Corporate Card -->
+                  <VBox
+                    id="cardCorporate"
+                    class="dmTypeCard"
+                    press="onSelectDonorType"
+                    role="button"
+                    tabindex="0">
+                    <customData>
+                      <core:CustomData key="donorType" value="CORPORATE"/>
+                    </customData>
+
+                    <VBox class="dmTypeCardInner" alignItems="Center" justifyContent="Center">
+                      <core:Icon src="sap-icon://building" class="dmTypeCardIcon"/>
+                      <Title text="Corporate" level="H5" class="dmTypeCardTitle"/>
+                      <Text text="Business entity" class="dmTypeCardSub"/>
+                    </VBox>
+
+                    <RadioButton
+                      groupName="donorType"
+                      selected="{= ${create>/donorType} === 'CORPORATE' }"
+                      class="dmTypeCardRadio"/>
+                  </VBox>
+
+                </HBox>
+
+                <!-- HNI فقط (مرفوع شوي) -->
+                <HBox class="dmHniRow" alignItems="Center">
+                  <CheckBox
+                    id="hniCheck"
+                    text="HNI (High Net Worth Individual)"
+                    selected="{create>/hni}"
+                    class="dmHniBox"/>
+                </HBox>
+
               </VBox>
-            </content>
-          </TileContent>
-        </tileContent>
-      </GenericTile>
+            </IconTabFilter>
 
-      <!-- Corporate Card -->
-      <GenericTile
-        id="tileCorporate"
-        class="dmTypeCardTile"
-        press=".onSelectDonorType"
-        mode="ContentMode">
-        <customData>
-          <core:CustomData key="donorType" value="CORPORATE"/>
-        </customData>
-        <tileContent>
-          <TileContent>
-            <content>
-              <VBox class="dmTypeCardInner" alignItems="Center" justifyContent="Center">
-                <core:Icon src="sap-icon://building" class="dmTypeCardIcon"/>
-                <Title text="Corporate" level="H5" class="dmTypeCardTitle"/>
-                <Text text="Business entity" class="dmTypeCardSub"/>
-              </VBox>
-            </content>
-          </TileContent>
-        </tileContent>
-      </GenericTile>
-
-    </HBox>
-
-    <!-- bind donorType (hidden) -->
-    <Text text="{create>/donorType}" visible="false"/>
-
-    <!-- HNI + Role (تحت الكاردز وعلى نفس السطر) -->
-    <HBox class="dmTypeBottomRow" wrap="Wrap" alignItems="Center">
-      <CheckBox
-        id="hniCheck"
-        text="HNI (High Net Worth Individual)"
-        selected="{create>/hni}"
-        class="dmHniBox"/>
-
-      <HBox class="dmRoleWrap" alignItems="Center">
-        <Label text="Role" class="dmRoleLabel"/>
-        <Select
-          id="roleSelect"
-          width="16rem"
-          selectedKey="{create>/role}"
-          change=".onRoleChange">
-          <items>
-            <core:Item key="DONOR" text="Donor"/>
-            <core:Item key="SPONSOR" text="Sponsor"/>
-            <core:Item key="PARTNER" text="Partner"/>
-          </items>
-        </Select>
-      </HBox>
-    </HBox>
-
-  </VBox>
-</IconTabFilter>
           </items>
 
         </IconTabBar>
@@ -213,14 +204,13 @@
     </content>
 
     <beginButton>
-      <Button text="Cancel" type="Default" press=".onCloseCreateDialog" class="dmCreateCancelBtn"/>
+      <Button text="Cancel" type="Default" press="onCloseCreateDialog" class="dmCreateCancelBtn"/>
     </beginButton>
 
     <endButton>
-      <Button text="Save" type="Emphasized" press=".onCreateSaveDonor" class="dmCreatePrimaryBtn"/>
+      <Button text="Save" type="Emphasized" press="onCreateSaveDonor" class="dmCreatePrimaryBtn"/>
     </endButton>
 
   </Dialog>
 
 </core:FragmentDefinition>
-

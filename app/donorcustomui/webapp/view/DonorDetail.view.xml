@@ -1,0 +1,76 @@
+<mvc:View
+  controllerName="com.deel.donor.donorcustomui.controller.DonorDetail"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+  <Page
+    id="donorDetailPage"
+    title="Donor Details"
+    showNavButton="true"
+    navButtonPress=".onNavBack">
+
+    <content>
+      <VBox class="sapUiSmallMargin">
+
+        <!-- HEADER -->
+        <HBox alignItems="Center" justifyContent="SpaceBetween" wrap="Wrap">
+
+          <HBox alignItems="Center">
+            <Avatar
+              displaySize="L"
+              initials="{
+                parts:[{path:'name'},{path:'email'}],
+                formatter: '.formatAvatarInitials'
+              }"/>
+
+            <VBox class="sapUiSmallMarginBegin">
+              <!-- Name -->
+              <Title level="H2" text="{name}" />
+
+              <!-- Donor Type -->
+              <Text text="{donorType}" />
+            </VBox>
+          </HBox>
+
+          <!-- ACTIONS -->
+          <HBox class="sapUiSmallMarginTop">
+            <Button
+              icon="sap-icon://edit"
+              text="Edit"
+              type="Emphasized"
+              press=".onEditDonor"/>
+            <Button
+              icon="sap-icon://delete"
+              text="Delete"
+              type="Negative"
+              press=".onDeleteDonor"
+              class="sapUiSmallMarginBegin"/>
+          </HBox>
+
+        </HBox>
+
+        <!-- CONTACT INFO -->
+        <VBox class="sapUiSmallMarginTop">
+          <Title text="Contact Information" level="H4"/>
+
+          <HBox class="sapUiTinyMarginTop" justifyContent="Start" alignItems="Center">
+            <Text text="Email: " />
+            <Text text="{email}" />
+          </HBox>
+
+          <HBox class="sapUiTinyMarginTop" justifyContent="Start" alignItems="Center">
+            <Text text="Phone: " />
+            <Text text="{phone}" />
+          </HBox>
+
+          <HBox class="sapUiTinyMarginTop" justifyContent="Start" alignItems="Center">
+            <Text text="Status: " />
+            <Text text="{status}" />
+          </HBox>
+
+        </VBox>
+
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>
