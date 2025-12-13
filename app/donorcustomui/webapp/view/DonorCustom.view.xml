@@ -16,8 +16,8 @@
         <MenuButton id="addDonorMenuBtn" text="+ Add Donor" type="Emphasized" class="dmAddDonorButton">
           <menu>
             <Menu>
-              <MenuItem text="Create Manually" icon="sap-icon://add" press=".onCreateDonorManually" />
-              <MenuItem text="Import from Excel" icon="sap-icon://excel-attachment" press=".onImportDonorsExcel" />
+              <MenuItem text="Create Manually" icon="sap-icon://add" press="onCreateDonorManually" />
+              <MenuItem text="Import from Excel" icon="sap-icon://excel-attachment" press="onImportDonorsExcel" />
             </Menu>
           </menu>
         </MenuButton>
@@ -28,15 +28,14 @@
           id="searchField"
           placeholder="Search donors by name, email, or phone..."
           class="dmSearchField"
-          search=".onSearchDonors"
-          liveChange=".onSearchDonors">
+          search="onSearchDonors"
+          liveChange="onSearchDonors">
           <layoutData>
-            <!-- ✅ بدون layout namespace -->
             <FlexItemData growFactor="1"/>
           </layoutData>
         </SearchField>
 
-        <Select id="statusSelect" width="10rem" class="dmStatusSelect" change=".onStatusChange">
+        <Select id="statusSelect" width="10rem" class="dmStatusSelect" change="onStatusChange">
           <items>
             <core:Item key="ALL" text="All Status"/>
             <core:Item key="ACTIVE" text="Active"/>
@@ -80,17 +79,20 @@
         class="dmSectionLabel"
         text="{= 'Showing ' + ${view>/shownCount} + ' of ' + ${view>/totalCount} + ' donors' }"/>
 
-      <!-- ✅ رجّعنا itemPress كخطة بديلة -->
+      <!-- ✅ IMPORTANT: EntitySet = /Donor + force select ID -->
       <List
         id="donorList"
-        items="{/Donor}"
+        items="{
+          path: '/Donor',
+          parameters: { $select: 'ID,name,email,phone,status,totalDonatedAmount,totalDonationsCount' }
+        }"
         inset="false"
         class="dmDonorList"
-        mode="None"
-        itemPress=".onDonorItemPress">
+        mode="SingleSelectMaster"
+        itemPress="onDonorItemPress">
 
         <items>
-          <CustomListItem class="dmDonorListItem" type="Active" press=".onDonorItemPress">
+          <CustomListItem class="dmDonorListItem" type="Navigation">
             <HBox width="100%" justifyContent="SpaceBetween" alignItems="Center">
 
               <HBox alignItems="Center" class="dmDonorLeft">
@@ -106,7 +108,6 @@
 
                 <VBox>
                   <HBox alignItems="Center" class="dmDonorNameRow">
-
                     <Text
                       text="{
                         parts: [{path:'name'},{path:'email'}],
@@ -114,13 +115,21 @@
                       }"
                       class="dmDonorName"/>
 
-                    <ObjectStatus text="{status}" state="Success" class="dmDonorStatusBadge"/>
+                    <ObjectStatus
+                      text="{status}"
+                      state="{= ${status} === 'Active' ? 'Success' : 'Error' }"
+                      class="dmDonorStatusBadge"/>
                   </HBox>
 
                   <HBox alignItems="Center" class="dmDonorContactRowOneLine" width="520px">
                     <HBox alignItems="Center" class="emailCol" width="520px">
                       <core:Icon src="sap-icon://email" class="dmDonorIcon"/>
-                      <Text text="{email}" wrapping="false" maxLines="1" class="dmDonorContactText dmEmailText" width="280px"/>
+                      <Text
+                        text="{email}"
+                        wrapping="false"
+                        maxLines="1"
+                        class="dmDonorContactText dmEmailText"
+                        width="280px"/>
                     </HBox>
 
                     <HBox alignItems="Center" class="phoneCol" width="200px">
@@ -132,8 +141,12 @@
               </HBox>
 
               <VBox class="dmDonorRight" alignItems="End">
-                <Text text="{totalDonatedAmount}" class="dmDonorAmount"/>
-                <Text text="{totalDonationsCount} donations" class="dmDonorDonations"/>
+                <Text
+                  text="{= ${totalDonatedAmount} ? ${totalDonatedAmount} : '0' }"
+                  class="dmDonorAmount"/>
+                <Text
+                  text="{= (${totalDonationsCount} || 0) + ' donations' }"
+                  class="dmDonorDonations"/>
               </VBox>
 
             </HBox>

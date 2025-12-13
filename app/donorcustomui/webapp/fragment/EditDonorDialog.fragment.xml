@@ -6,55 +6,171 @@
   <Dialog
     id="editDonorDialog"
     title="Edit Donor"
-    contentWidth="42rem"
+    contentWidth="50rem"
     draggable="true"
     resizable="false"
     verticalScrolling="true">
 
     <content>
-      <VBox class="sapUiSmallMargin">
+      <VBox class="sapUiSmallMargin" width="100%">
+
+        <!-- ================= BASIC INFO ================= -->
+        <Title text="Basic Info" level="H3" class="sapUiSmallMarginBottom"/>
+
         <f:SimpleForm
           editable="true"
           layout="ResponsiveGridLayout"
-          labelSpanXL="4"
-          labelSpanL="4"
-          labelSpanM="4"
-          labelSpanS="12"
+          labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
           adjustLabelSpan="false"
-          emptySpanXL="0"
-          emptySpanL="0"
-          emptySpanM="0"
-          emptySpanS="0"
-          columnsXL="2"
-          columnsL="2"
-          columnsM="1"
-          singleContainerFullSize="false">
+          emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+          columnsXL="2" columnsL="2" columnsM="1"
+          singleContainerFullSize="true">
 
-          <Label text="First Name"/>
-          <Input value="{edit>/firstName}" />
+          <f:content>
+            <Label text="Full Name"/>
+            <Input value="{vm>/edit/name}" />
 
-          <Label text="Last Name"/>
-          <Input value="{edit>/lastName}" />
+            <Label text="Email"/>
+            <Input value="{vm>/edit/email}" type="Email" />
 
-          <Label text="Email"/>
-          <Input value="{edit>/email}" type="Email" />
-
-          <Label text="Phone"/>
-          <Input value="{edit>/phone}" />
-
-          <Label text="Country"/>
-          <Input value="{edit>/country}" />
-
-          <Label text="City"/>
-          <Input value="{edit>/city}" />
-
-          <Label text="Donor Type"/>
-          <Input value="{edit>/donorType}" placeholder="e.g. Supporter / Advocate / HNI" />
-
-          <Label text="HNI"/>
-          <Switch state="{edit>/hni}" />
-
+            <Label text="Phone"/>
+            <Input value="{vm>/edit/phone}" type="Tel" />
+          </f:content>
         </f:SimpleForm>
+
+        <!-- ================= LOCATION ================= -->
+        <Toolbar class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+          <Title text="Location" level="H3"/>
+          <ToolbarSpacer/>
+        </Toolbar>
+
+        <f:SimpleForm
+          editable="true"
+          layout="ResponsiveGridLayout"
+          labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+          adjustLabelSpan="false"
+          emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+          columnsXL="2" columnsL="2" columnsM="1"
+          singleContainerFullSize="true">
+
+          <f:content>
+            <Label text="Country"/>
+
+            <!-- مهم: selectedKey لازم يطابق الكود المخزن (SA/OM/GB..) -->
+            <Select
+              selectedKey="{vm>/edit/country}"
+              width="100%"
+              forceSelection="false">
+
+              <items>
+                <!-- GCC -->
+                <core:Item key="SA" text="Saudi Arabia"/>
+                <core:Item key="AE" text="United Arab Emirates"/>
+                <core:Item key="QA" text="Qatar"/>
+                <core:Item key="KW" text="Kuwait"/>
+                <core:Item key="BH" text="Bahrain"/>
+                <core:Item key="OM" text="Oman"/>
+
+                <!-- MENA -->
+                <core:Item key="EG" text="Egypt"/>
+                <core:Item key="JO" text="Jordan"/>
+                <core:Item key="LB" text="Lebanon"/>
+                <core:Item key="MA" text="Morocco"/>
+                <core:Item key="TN" text="Tunisia"/>
+                <core:Item key="DZ" text="Algeria"/>
+                <core:Item key="IQ" text="Iraq"/>
+
+                <!-- Europe -->
+                <core:Item key="GB" text="United Kingdom"/>
+                <core:Item key="FR" text="France"/>
+                <core:Item key="DE" text="Germany"/>
+                <core:Item key="IT" text="Italy"/>
+                <core:Item key="ES" text="Spain"/>
+                <core:Item key="NL" text="Netherlands"/>
+                <core:Item key="CH" text="Switzerland"/>
+
+                <!-- Americas -->
+                <core:Item key="US" text="United States"/>
+                <core:Item key="CA" text="Canada"/>
+                <core:Item key="MX" text="Mexico"/>
+                <core:Item key="BR" text="Brazil"/>
+
+                <!-- Asia -->
+                <core:Item key="IN" text="India"/>
+                <core:Item key="PK" text="Pakistan"/>
+                <core:Item key="BD" text="Bangladesh"/>
+                <core:Item key="CN" text="China"/>
+                <core:Item key="JP" text="Japan"/>
+                <core:Item key="KR" text="South Korea"/>
+                <core:Item key="MY" text="Malaysia"/>
+                <core:Item key="ID" text="Indonesia"/>
+                <core:Item key="TR" text="Turkey"/>
+
+                <!-- Oceania -->
+                <core:Item key="AU" text="Australia"/>
+                <core:Item key="NZ" text="New Zealand"/>
+
+                <core:Item key="OTHER" text="Other"/>
+              </items>
+            </Select>
+
+            <Label text="State / Province"/>
+            <Input value="{vm>/edit/stateProvince}" />
+
+            <Label text="City"/>
+            <Input value="{vm>/edit/city}" />
+
+            <Label text="Postal Code"/>
+            <Input value="{vm>/edit/postalCode}" />
+
+            <Label text="Address"/>
+            <Input value="{vm>/edit/address}" />
+          </f:content>
+        </f:SimpleForm>
+
+        <!-- ================= DONOR TYPE ================= -->
+        <Toolbar class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+          <Title text="Donor Type" level="H3"/>
+          <ToolbarSpacer/>
+        </Toolbar>
+
+        <f:SimpleForm
+          editable="true"
+          layout="ResponsiveGridLayout"
+          labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+          adjustLabelSpan="false"
+          emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+          columnsXL="2" columnsL="2" columnsM="1"
+          singleContainerFullSize="true">
+
+          <f:content>
+            <Label text="Donor Type"/>
+            <Select selectedKey="{vm>/edit/donorType}" width="100%">
+              <items>
+                <core:Item key="Individual" text="Individual"/>
+                <core:Item key="Corporate" text="Corporate"/>
+              </items>
+            </Select>
+
+            <Label text="HNI (High Net Worth Individual)"/>
+          <Switch
+  state="{
+    path: 'vm>/edit/isHNI',
+    type: 'sap.ui.model.type.Boolean'
+  }"
+/>
+
+
+            <Label text="Status"/>
+            <Select selectedKey="{vm>/edit/status}" width="100%">
+              <items>
+                <core:Item key="Active" text="Active"/>
+                <core:Item key="Inactive" text="Inactive"/>
+              </items>
+            </Select>
+          </f:content>
+        </f:SimpleForm>
+
       </VBox>
     </content>
 
@@ -67,4 +183,5 @@
     </endButton>
 
   </Dialog>
+
 </core:FragmentDefinition>

@@ -16,14 +16,11 @@ sap.ui.define([
           name: "",
           email: "",
           phone: "",
-
-          // ✅ Location (aligned with CDS)
           country: "",
           stateProvince: "",
           city: "",
           postalCode: "",
           address: "",
-
           donorType: "Individual",
           isHNI: false,
           status: "Active"
@@ -42,8 +39,31 @@ sap.ui.define([
       return this.getView().getModel("donor") ? "donor" : undefined;
     },
 
+    _getMainModel: function () {
+      var sName = this._getMainModelName();
+      return sName ? this.getView().getModel(sName) : this.getView().getModel();
+    },
+
     _getViewContext: function () {
-      return this.getView().getBindingContext(this._getMainModelName());
+      var sName = this._getMainModelName();
+      return this.getView().getBindingContext(sName);
+    },
+
+    _safeDecode: function (s) {
+      try { return decodeURIComponent(s); } catch (e) { return s; }
+    },
+
+    _toBool: function (v) {
+      if (v === true || v === false) { return v; }
+      if (v === 1 || v === "1") { return true; }
+      if (v === 0 || v === "0") { return false; }
+
+      if (typeof v === "string") {
+        var s = v.trim().toLowerCase();
+        return (s === "yes" || s === "y" || s === "true" || s === "on");
+      }
+
+      return !!v;
     },
 
     /* ================= ROUTE MATCH + BIND CONTEXT ================= */
@@ -52,14 +72,15 @@ sap.ui.define([
       var sArg = oEvent.getParameter("arguments") && oEvent.getParameter("arguments").ID;
       if (!sArg) { return; }
 
-      var sDecoded;
-      try { sDecoded = decodeURIComponent(sArg); } catch (e) { sDecoded = sArg; }
+      var sId = this._safeDecode(sArg);
+
+      if (sId.indexOf("/") !== -1) {
+        MessageToast.show("Invalid donor ID");
+        return;
+      }
 
       var sModelName = this._getMainModelName();
-
-      var sPath = (sDecoded && sDecoded.charAt(0) === "/")
-        ? sDecoded
-        : "/Donors('" + encodeURIComponent(sDecoded) + "')"; // ✅ عدلي Donors إذا اسم الـ entity مختلف
+      var sPath = "/Donor('" + encodeURIComponent(sId) + "')";
 
       this.getView().unbindElement();
 
@@ -67,29 +88,16 @@ sap.ui.define([
         path: sPath,
         model: sModelName,
         parameters: {
-          "$select": "name,email,phone,country,stateProvince,city,postalCode,address,donorType,isHNI,status"
+          "$select": "ID,name,email,phone,country,stateProvince,city,postalCode,address,donorType,isHNI,status"
         },
         events: {
-          dataRequested: function () {
-            // eslint-disable-next-line no-console
-            console.log("DETAIL dataRequested. Path:", sPath);
-          },
-          dataReceived: function () {
-            var oCtx = this._getViewContext();
-            // eslint-disable-next-line no-console
-            console.log("DETAIL CONTEXT PATH:", oCtx && oCtx.getPath && oCtx.getPath());
-            // eslint-disable-next-line no-console
-            console.log("DETAIL OBJECT:", oCtx && oCtx.getObject && oCtx.getObject());
-
-            this.getView().updateBindings(true);
-            this.getView().getModel("vm").refresh(true);
-          }.bind(this),
-          change: function () {
-            this.getView().updateBindings(true);
-          }.bind(this)
+          change: function () { this.getView().updateBindings(true); }.bind(this),
+          dataReceived: function () { this.getView().updateBindings(true); }.bind(this)
         }
       });
     },
+
+    /* ================= NAV BACK ================= */
 
     onNavBack: function () {
       var oHistory = History.getInstance();
@@ -101,7 +109,7 @@ sap.ui.define([
       }
     },
 
-    /* ================= DELETE (Backend) ================= */
+    /* ================= DELETE ================= */
 
     onDeleteDonor: function () {
       var oCtx = this._getViewContext();
@@ -128,7 +136,7 @@ sap.ui.define([
       });
     },
 
-    /* ================= EDIT (Dialog + PATCH) ================= */
+    /* ================= EDIT ================= */
 
     onEditDonor: function () {
       var oCtx = this._getViewContext();
@@ -149,7 +157,6 @@ sap.ui.define([
         email: oObj.email || "",
         phone: oObj.phone || "",
 
-        // ✅ Location
         country: oObj.country || "",
         stateProvince: oObj.stateProvince || "",
         city: oObj.city || "",
@@ -157,95 +164,21 @@ sap.ui.define([
         address: oObj.address || "",
 
         donorType: sType,
-        isHNI: !!(oObj.isHNI),
+        isHNI: this._toBool(oObj.isHNI),
         status: oObj.status || "Active"
       });
 
+      var oView = this.getView();
+
       if (!this._pEditDialog) {
         this._pEditDialog = Fragment.load({
-          id: this.getView().getId(),
-          definition:
-            '<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">' +
-              '<Dialog id="editDonorDialog" title="Edit Donor" contentWidth="62rem" draggable="true" resizable="false" verticalScrolling="true" horizontalScrolling="false">' +
-                '<VBox class="sapUiSmallMargin" width="100%">' +
-
-                  '<Label text="Full Name"/>' +
-                  '<Input value="{vm>/edit/name}" />' +
-
-                  '<Label text="Email"/>' +
-                  '<Input value="{vm>/edit/email}" type="Email" />' +
-
-                  '<Label text="Phone"/>' +
-                  '<Input value="{vm>/edit/phone}" />' +
-
-                  '<Title text="Location" level="H4" class="sapUiSmallMarginTop"/>' +
-
-                  '<Label text="Country"/>' +
-                  '<Input value="{vm>/edit/country}" />' +
-
-                  '<Label text="State / Province"/>' +
-                  '<Input value="{vm>/edit/stateProvince}" />' +
-
-                  '<Label text="City"/>' +
-                  '<Input value="{vm>/edit/city}" />' +
-
-                  '<Label text="Postal Code"/>' +
-                  '<Input value="{vm>/edit/postalCode}" />' +
-
-                  '<Label text="Address"/>' +
-                  '<Input value="{vm>/edit/address}" />' +
-
-                  '<Label text="Donor Type" class="sapUiSmallMarginTop"/>' +
-
-                  '<HBox width="100%" justifyContent="SpaceBetween" class="sapUiSmallMarginTop">' +
-
-                    '<GenericTile header="Individual" subheader="Personal donor" class="dmTypeTile" press=".onSelectIndividual">' +
-                      '<tileContent><TileContent><content>' +
-                        '<VBox alignItems="Center" class="sapUiSmallMarginTop">' +
-                          '<Avatar icon="sap-icon://person-placeholder" displaySize="M" backgroundColor="Accent6" />' +
-                          '<RadioButton groupName="editDonorType" selected="{= ${vm>/edit/donorType} === \'Individual\' }" />' +
-                        '</VBox>' +
-                      '</content></TileContent></tileContent>' +
-                    '</GenericTile>' +
-
-                    '<GenericTile header="Corporate" subheader="Business entity" class="dmTypeTile" press=".onSelectCorporate">' +
-                      '<tileContent><TileContent><content>' +
-                        '<VBox alignItems="Center" class="sapUiSmallMarginTop">' +
-                          '<Avatar icon="sap-icon://building" displaySize="M" backgroundColor="Accent6" />' +
-                          '<RadioButton groupName="editDonorType" selected="{= ${vm>/edit/donorType} === \'Corporate\' }" />' +
-                        '</VBox>' +
-                      '</content></TileContent></tileContent>' +
-                    '</GenericTile>' +
-
-                  '</HBox>' +
-
-                  '<HBox class="sapUiSmallMarginTop" alignItems="Center" justifyContent="SpaceBetween">' +
-                    '<Label text="HNI"/>' +
-                    '<Switch state="{vm>/edit/isHNI}" />' +
-                  '</HBox>' +
-
-                  '<Label text="Status" class="sapUiSmallMarginTop"/>' +
-                  '<Select selectedKey="{vm>/edit/status}">' +
-                    '<items>' +
-                      '<core:Item key="Active" text="Active"/>' +
-                      '<core:Item key="Inactive" text="Inactive"/>' +
-                    '</items>' +
-                  '</Select>' +
-
-                '</VBox>' +
-                '<beginButton>' +
-                  '<Button text="Save" type="Emphasized" press=".onEditSave"/>' +
-                '</beginButton>' +
-                '<endButton>' +
-                  '<Button text="Cancel" press=".onEditCancel"/>' +
-                '</endButton>' +
-              '</Dialog>' +
-            '</core:FragmentDefinition>',
+          id: oView.getId(),
+          name: "com.deel.donor.donorcustomui.fragment.EditDonorDialog",
           controller: this
         }).then(function (oDialog) {
-          this.getView().addDependent(oDialog);
+          oView.addDependent(oDialog);
           return oDialog;
-        }.bind(this));
+        });
       }
 
       this._pEditDialog.then(function (oDialog) {
@@ -253,17 +186,17 @@ sap.ui.define([
       });
     },
 
-    onSelectIndividual: function () {
-      this.getView().getModel("vm").setProperty("/edit/donorType", "Individual");
-    },
-
-    onSelectCorporate: function () {
-      this.getView().getModel("vm").setProperty("/edit/donorType", "Corporate");
-    },
-
     onEditCancel: function () {
       var oDialog = this.byId("editDonorDialog");
       if (oDialog) { oDialog.close(); }
+    },
+
+    onEditCloseDialog: function () {
+      this.onEditCancel();
+    },
+
+    onEditSaveDonor: function () {
+      this.onEditSave();
     },
 
     onEditSave: function () {
@@ -274,7 +207,6 @@ sap.ui.define([
       }
 
       var oData = this.getView().getModel("vm").getProperty("/edit") || {};
-
       if (!oData.email || !oData.phone) {
         MessageToast.show("Email and Phone are required");
         return;
@@ -284,7 +216,6 @@ sap.ui.define([
       oCtx.setProperty("email", oData.email);
       oCtx.setProperty("phone", oData.phone);
 
-      // ✅ save location fields
       oCtx.setProperty("country", oData.country);
       oCtx.setProperty("stateProvince", oData.stateProvince);
       oCtx.setProperty("city", oData.city);
@@ -292,25 +223,39 @@ sap.ui.define([
       oCtx.setProperty("address", oData.address);
 
       oCtx.setProperty("donorType", oData.donorType);
-      oCtx.setProperty("isHNI", !!oData.isHNI);
+      oCtx.setProperty("isHNI", this._toBool(oData.isHNI));
       oCtx.setProperty("status", oData.status);
 
-      var sModelName = this._getMainModelName();
-      var oModel = sModelName ? this.getView().getModel(sModelName) : this.getView().getModel();
+      var oModel = this._getMainModel();
 
-      var pSubmit = (oModel && oModel.submitBatch) ? oModel.submitBatch("$$auto") : Promise.resolve();
+      var p = Promise.resolve();
+      if (oModel && oModel.submitBatch) {
+        p = oModel.submitBatch("$auto");
+      }
 
-      Promise.resolve(pSubmit).then(function () {
-        MessageToast.show("Donor updated ✅");
+      p.then(function () {
         this.onEditCancel();
+
+        // ✅ refresh آمن (لو فشل ما يطيّح الحفظ)
+        try {
+          var sModelName = this._getMainModelName();
+          var oBinding = this.getView().getElementBinding(sModelName);
+          if (oBinding && oBinding.refresh) {
+            oBinding.refresh(true);
+          }
+        } catch (ex) {
+          // eslint-disable-next-line no-console
+          console.warn("Refresh skipped:", ex);
+        }
+
+        this.getView().updateBindings(true);
+        MessageToast.show("Donor updated ✅");
       }.bind(this)).catch(function (e) {
         // eslint-disable-next-line no-console
         console.error(e);
-        MessageBox.error("Update failed ❌");
+        MessageBox.error((e && e.message) ? e.message : "Update failed ❌");
       });
     },
-
-    /* ================= FORMATTERS ================= */
 
     formatAvatarInitials: function (name, email) {
       var n = (name || "").trim();

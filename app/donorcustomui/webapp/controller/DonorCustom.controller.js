@@ -1,17 +1,15 @@
 sap.ui.define([
   "sap/ui/core/mvc/Controller",
-  "sap/ui/core/Core",
+  "sap/ui/core/Fragment",
   "sap/ui/model/Filter",
   "sap/ui/model/FilterOperator",
-  "sap/ui/core/Fragment",
   "sap/ui/model/json/JSONModel",
   "sap/m/MessageToast"
 ], function (
   Controller,
-  Core,
+  Fragment,
   Filter,
   FilterOperator,
-  Fragment,
   JSONModel,
   MessageToast
 ) {
@@ -20,30 +18,15 @@ sap.ui.define([
   return Controller.extend("com.deel.donor.donorcustomui.controller.DonorCustom", {
 
     onInit: function () {
-      // view model
       this.getView().setModel(new JSONModel({
         excelFileSelected: false,
         totalCount: 0,
         activeCount: 0,
-        shownCount: 0
+        shownCount: 0,
+        saving: false
       }), "view");
 
-      // create model (✅ updated with new location fields)
-      this.getView().setModel(new JSONModel({
-        firstName: "",
-        lastName: "",
-        email: "",
-        phone: "",
-
-        country: "",
-        stateProvince: "",
-        city: "",
-        postalCode: "",
-        address: "",
-
-        donorType: "",
-        hni: false
-      }), "create");
+      this.getView().setModel(new JSONModel(this._getEmptyCreateData()), "create");
     },
 
     onAfterRendering: function () {
@@ -59,7 +42,6 @@ sap.ui.define([
         if (this._oBinding.attachDataReceived) {
           this._oBinding.attachDataReceived(this._updateShownCount.bind(this));
         }
-
         this._scheduleShownCountUpdate();
       }
 
@@ -68,8 +50,41 @@ sap.ui.define([
 
     /* ================= HELPERS ================= */
 
-    _getMainModelName: function () {
-      return this.getView().getModel("donor") ? "donor" : undefined;
+    _getMainModel: function () {
+      return this.getView().getModel(); // default model (OData V4)
+    },
+
+    _getEmptyCreateData: function () {
+      return {
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        country: "",
+        stateProvince: "",
+        city: "",
+        postalCode: "",
+        address: "",
+        donorType: "",
+        hni: false
+      };
+    },
+
+    _getDialogById: function (sLocalId) {
+      return this.byId(sLocalId) || sap.ui.getCore().byId(this.getView().getId() + "--" + sLocalId);
+    },
+
+    _getListBinding: function () {
+      this._oList = this._oList || this.byId("donorList");
+      this._oBinding = this._oBinding || (this._oList && this._oList.getBinding("items"));
+      return this._oBinding;
+    },
+
+    _getEntitySetPathFromList: function () {
+      var oB = this._getListBinding();
+      var sPath = (oB && oB.getPath && oB.getPath()) || "/Donors";
+      // sPath يكون مثل "/Donors" أو "/Donor" حسب الميتاداتا
+      return sPath;
     },
 
     /* ================= FORMATTERS ================= */
@@ -95,38 +110,16 @@ sap.ui.define([
     /* ================= NAVIGATION ================= */
 
     onDonorItemPress: function (oEvent) {
-      var sModelName = this._getMainModelName();
+      var oItem = oEvent.getParameter && oEvent.getParameter("listItem");
+      var oCtx = oItem && oItem.getBindingContext && oItem.getBindingContext();
+      var sId = oCtx && oCtx.getProperty && oCtx.getProperty("ID");
 
-      var oListItem = oEvent.getParameter && oEvent.getParameter("listItem");
-      var oCtx = oListItem && oListItem.getBindingContext && oListItem.getBindingContext(sModelName);
-
-      if (!oCtx) {
-        var oTarget = (oEvent.getSource && oEvent.getSource()) ||
-          (Core && Core.getCurrentControl && Core.getCurrentControl());
-
-        var oWalk = oTarget;
-        while (oWalk && !oCtx) {
-          if (oWalk.getBindingContext) {
-            oCtx = oWalk.getBindingContext(sModelName);
-          }
-          oWalk = oWalk.getParent && oWalk.getParent();
-        }
-      }
-
-      if (!oCtx) {
-        MessageToast.show("No context found on row");
+      if (!sId) {
+        MessageToast.show("Donor ID not found");
         return;
       }
 
-      var sPath = oCtx.getPath && oCtx.getPath();
-      if (!sPath) {
-        MessageToast.show("No path found");
-        return;
-      }
-
-      this.getOwnerComponent().getRouter().navTo("RouteDonorDetail", {
-        ID: encodeURIComponent(sPath)
-      });
+      this.getOwnerComponent().getRouter().navTo("RouteDonorDetail", { ID: sId });
     },
 
     /* ================= FILTERS ================= */
@@ -135,11 +128,8 @@ sap.ui.define([
     onStatusChange: function () { this._applyFilters(); },
 
     _applyFilters: function () {
-      if (!this._oBinding) {
-        this._oList = this.byId("donorList");
-        this._oBinding = this._oList && this._oList.getBinding("items");
-      }
-      if (!this._oBinding) { return; }
+      var oBinding = this._getListBinding();
+      if (!oBinding) { return; }
 
       var sQuery = (this.byId("searchField") && this.byId("searchField").getValue()) || "";
       var sStatusKey = (this.byId("statusSelect") && this.byId("statusSelect").getSelectedKey()) || "ALL";
@@ -149,7 +139,7 @@ sap.ui.define([
       if (sQuery) {
         aFilters.push(new Filter({
           filters: [
-            new Filter("name",  FilterOperator.Contains, sQuery),
+            new Filter("name", FilterOperator.Contains, sQuery),
             new Filter("email", FilterOperator.Contains, sQuery),
             new Filter("phone", FilterOperator.Contains, sQuery)
           ],
@@ -163,7 +153,7 @@ sap.ui.define([
         aFilters.push(new Filter("status", FilterOperator.EQ, "Inactive"));
       }
 
-      this._oBinding.filter(aFilters, "Application");
+      oBinding.filter(aFilters, "Application");
       this._scheduleShownCountUpdate();
     },
 
@@ -178,40 +168,33 @@ sap.ui.define([
 
     _updateShownCount: function () {
       try {
-        if (!this._oBinding) { return; }
+        var oBinding = this._getListBinding();
+        if (!oBinding) { return; }
 
-        var iShown = this._oBinding.getLength();
+        var iShown = oBinding.getLength();
         if (iShown < 0) {
           this._scheduleShownCountUpdate();
           return;
         }
-
         this.getView().getModel("view").setProperty("/shownCount", iShown);
-      } catch (e) {
-        // ignore
-      }
+      } catch (e) { /* ignore */ }
     },
 
     _updateAllCounts: function () {
-      var sModelName = this._getMainModelName();
-      var oModel = sModelName ? this.getView().getModel(sModelName) : this.getView().getModel();
+      var oModel = this._getMainModel();
       var oViewModel = this.getView().getModel("view");
       if (!oModel || !oModel.bindContext) { return; }
 
-      oModel.bindContext("/Donor/$count").requestObject().then(function (v) {
-        oViewModel.setProperty("/totalCount", Number(v) || 0);
-      }).catch(function () {});
+      var sSetPath = this._getEntitySetPathFromList(); // "/Donors" أو "/Donor"
 
-      var sActiveCountPath = "/Donor/$count?$filter=" + encodeURIComponent("status eq 'Active'");
+      oModel.bindContext(sSetPath + "/$count").requestObject().then(function (v) {
+        oViewModel.setProperty("/totalCount", Number(v) || 0);
+      }).catch(function () { });
+
+      var sActiveCountPath = sSetPath + "/$count?$filter=" + encodeURIComponent("status eq 'Active'");
       oModel.bindContext(sActiveCountPath).requestObject().then(function (v) {
         oViewModel.setProperty("/activeCount", Number(v) || 0);
-      }).catch(function () {});
-    },
-
-    /* ================= DIALOG HELPERS ================= */
-
-    _getDialogById: function (sLocalId) {
-      return this.byId(sLocalId) || sap.ui.getCore().byId(this.getView().getId() + "--" + sLocalId);
+      }).catch(function () { });
     },
 
     /* ================= CREATE DONOR ================= */
@@ -231,62 +214,90 @@ sap.ui.define([
       }
 
       this._pDialog.then(function (oDialog) {
-        // ✅ reset create model including new location fields
-        oView.getModel("create").setData({
-          firstName: "",
-          lastName: "",
-          email: "",
-          phone: "",
-
-          country: "",
-          stateProvince: "",
-          city: "",
-          postalCode: "",
-          address: "",
-
-          donorType: "",
-          hni: false
-        }, true);
-
+        oView.getModel("create").setData(this._getEmptyCreateData(), true);
         oDialog.open();
-      });
+      }.bind(this));
     },
 
     onCloseCreateDialog: function () {
       var oDialog = this._getDialogById("createDonorDialog");
       if (oDialog) { oDialog.close(); }
+
+      // ينظّف أي "صفوف مؤقتة" لو فيه create انعمل وما اكتمل
+      var oBinding = this._getListBinding();
+      if (oBinding) {
+        oBinding.refresh();
+        this._scheduleShownCountUpdate();
+      }
     },
 
+    onCountryChange: function () {
+      // binding يكفي
+    },
+
+    // ✅ FIX: يقرأ donorType سواء من VBox أو من RadioButton (يطلع للأب)
+    onSelectDonorType: function (oEvent) {
+      var oSrc = oEvent.getSource();
+      var sType = "";
+
+      // 1) لو الحدث جاي من VBox
+      if (oSrc && oSrc.data) {
+        sType = oSrc.data("donorType") || "";
+      }
+
+      // 2) لو الحدث جاي من RadioButton: اطلع للأب لين تلقى donorType
+      if (!sType && oSrc && oSrc.getParent) {
+        var oP = oSrc.getParent();
+        while (oP && oP.getParent && !sType) {
+          if (oP.data) { sType = oP.data("donorType") || ""; }
+          oP = oP.getParent();
+        }
+      }
+
+      if (!sType) {
+        MessageToast.show("Could not detect Donor Type");
+        return;
+      }
+
+      this.getView().getModel("create").setProperty("/donorType", sType);
+    },
+
+    // ✅ FIX: لا submitBatch("$$auto") — نخلي created() هو الحكم ثم نقفل الديالوق
     onCreateSaveDonor: function () {
+      var oViewModel = this.getView().getModel("view");
       var oCreate = this.getView().getModel("create").getData();
 
       if (!oCreate.email || !oCreate.phone) {
         MessageToast.show("Email and Phone are required");
         return;
       }
+      if (!oCreate.donorType) {
+        MessageToast.show("Please select Donor Type");
+        return;
+      }
 
       var sName = ((oCreate.firstName || "") + " " + (oCreate.lastName || "")).trim();
       if (!sName) { sName = String(oCreate.email).split("@")[0]; }
 
-      var oList = this.byId("donorList");
-      var oBinding = oList && oList.getBinding("items");
+      var oBinding = this._getListBinding();
       if (!oBinding || !oBinding.create) {
         MessageToast.show("List is not bound to OData V4");
         return;
       }
 
-      // ✅ create donor including new location fields
+      // منع الضغط مرتين
+      if (oViewModel.getProperty("/saving")) { return; }
+      oViewModel.setProperty("/saving", true);
+
       var oContext = oBinding.create({
         name: sName,
         email: oCreate.email,
         phone: oCreate.phone,
-
         country: oCreate.country,
         stateProvince: oCreate.stateProvince,
         city: oCreate.city,
         postalCode: oCreate.postalCode,
         address: oCreate.address,
-
         donorType: oCreate.donorType,
         isHNI: !!oCreate.hni,
         status: "Active"
@@ -294,32 +305,19 @@ sap.ui.define([
 
       oContext.created().then(function () {
         MessageToast.show("Saved ✅");
+
         this.onCloseCreateDialog();
+        this.getView().getModel("create").setData(this._getEmptyCreateData(), true);
 
-        var oSF = this.byId("searchField");
-        if (oSF) { oSF.setValue(""); }
-        var oSS = this.byId("statusSelect");
-        if (oSS) { oSS.setSelectedKey("ALL"); }
-
-        var p;
-        if (oBinding.requestRefresh) {
-          p = oBinding.requestRefresh();
-        } else if (oBinding.refresh) {
-          oBinding.refresh();
-          p = Promise.resolve();
-        } else {
-          p = Promise.resolve();
-        }
-
-        Promise.resolve(p).then(function () {
-          this._updateAllCounts();
-          this._scheduleShownCountUpdate();
-        }.bind(this));
-
+        oBinding.refresh();
+        this._updateAllCounts();
+        this._scheduleShownCountUpdate();
       }.bind(this)).catch(function (e) {
-        MessageToast.show("Backend error ❌");
+        MessageToast.show("Save failed ❌");
         // eslint-disable-next-line no-console
         console.error(e);
+      }).finally(function () {
+        oViewModel.setProperty("/saving", false);
       });
     },
 

@@ -33,7 +33,7 @@
           <Button
             icon="sap-icon://decline"
             type="Transparent"
-            press="onCloseCreateDialog"
+            press=".onCloseCreateDialog"
             class="dmCreateCloseBtn"/>
         </contentRight>
       </Bar>
@@ -98,7 +98,7 @@
                   <f:content>
 
                     <Label text="Country *"/>
-                    <Select selectedKey="{create>/country}" change="onCountryChange" required="true">
+                    <Select selectedKey="{create>/country}" change=".onCountryChange" required="true">
                       <items>
                         <core:Item key="SA" text="Saudi Arabia"/>
                         <core:Item key="US" text="United States"/>
@@ -108,7 +108,7 @@
                     </Select>
 
                     <Label text="State / Province"/>
-                    <Input value="{create>/state}" placeholder="State / Province"/>
+                    <Input value="{create>/stateProvince}" placeholder="State / Province"/>
 
                     <Label text="City"/>
                     <Input value="{create>/city}" placeholder="City"/>
@@ -133,14 +133,13 @@
                   <Title text="Donor Type *" level="H4" class="dmSectionTitle"/>
                 </HBox>
 
-                <!-- Cards Row -->
                 <HBox class="dmTypeCardsRow" wrap="Wrap" justifyContent="Start" alignItems="Stretch">
 
                   <!-- Individual Card -->
                   <VBox
                     id="cardIndividual"
                     class="dmTypeCard"
-                    press="onSelectDonorType"
+                    press=".onSelectDonorType"
                     role="button"
                     tabindex="0">
                     <customData>
@@ -155,6 +154,7 @@
 
                     <RadioButton
                       groupName="donorType"
+                      select=".onSelectDonorType"
                       selected="{= ${create>/donorType} === 'INDIVIDUAL' }"
                       class="dmTypeCardRadio"/>
                   </VBox>
@@ -163,7 +163,7 @@
                   <VBox
                     id="cardCorporate"
                     class="dmTypeCard"
-                    press="onSelectDonorType"
+                    press=".onSelectDonorType"
                     role="button"
                     tabindex="0">
                     <customData>
@@ -178,13 +178,13 @@
 
                     <RadioButton
                       groupName="donorType"
+                      select=".onSelectDonorType"
                       selected="{= ${create>/donorType} === 'CORPORATE' }"
                       class="dmTypeCardRadio"/>
                   </VBox>
 
                 </HBox>
 
-                <!-- HNI فقط (مرفوع شوي) -->
                 <HBox class="dmHniRow" alignItems="Center">
                   <CheckBox
                     id="hniCheck"
@@ -204,11 +204,11 @@
     </content>
 
     <beginButton>
-      <Button text="Cancel" type="Default" press="onCloseCreateDialog" class="dmCreateCancelBtn"/>
+      <Button text="Cancel" type="Default" press=".onCloseCreateDialog" class="dmCreateCancelBtn"/>
     </beginButton>
 
     <endButton>
-      <Button text="Save" type="Emphasized" press="onCreateSaveDonor" class="dmCreatePrimaryBtn"/>
+      <Button text="Save" type="Emphasized" press=".onCreateSaveDonor" class="dmCreatePrimaryBtn"/>
     </endButton>
 
   </Dialog>
