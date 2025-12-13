@@ -1,13 +1,11 @@
 sap.ui.define([
   "sap/ui/core/mvc/Controller",
-  "sap/ui/core/Fragment",
   "sap/ui/model/Filter",
   "sap/ui/model/FilterOperator",
   "sap/ui/model/json/JSONModel",
   "sap/m/MessageToast"
 ], function (
   Controller,
-  Fragment,
   Filter,
   FilterOperator,
   JSONModel,
@@ -70,8 +68,14 @@ sap.ui.define([
       };
     },
 
+    // ✅ مهم: Controls داخل Fragment لازم نجيبهم كذا
+    _byFragId: function (sLocalId) {
+      var oView = this.getView();
+      return oView.byId(sLocalId) || sap.ui.getCore().byId(oView.getId() + "--" + sLocalId);
+    },
+
     _getDialogById: function (sLocalId) {
-      return this.byId(sLocalId) || sap.ui.getCore().byId(this.getView().getId() + "--" + sLocalId);
+      return this._byFragId(sLocalId);
     },
 
     _getListBinding: function () {
@@ -83,7 +87,6 @@ sap.ui.define([
     _getEntitySetPathFromList: function () {
       var oB = this._getListBinding();
       var sPath = (oB && oB.getPath && oB.getPath()) || "/Donors";
-      // sPath يكون مثل "/Donors" أو "/Donor" حسب الميتاداتا
       return sPath;
     },
 
@@ -185,7 +188,7 @@ sap.ui.define([
       var oViewModel = this.getView().getModel("view");
       if (!oModel || !oModel.bindContext) { return; }
 
-      var sSetPath = this._getEntitySetPathFromList(); // "/Donors" أو "/Donor"
+      var sSetPath = this._getEntitySetPathFromList();
 
       oModel.bindContext(sSetPath + "/$count").requestObject().then(function (v) {
         oViewModel.setProperty("/totalCount", Number(v) || 0);
@@ -202,28 +205,26 @@ sap.ui.define([
     onCreateDonorManually: function () {
       var oView = this.getView();
 
-      if (!this._pDialog) {
-        this._pDialog = Fragment.load({
-          id: oView.getId(),
-          name: "com.deel.donor.donorcustomui.fragment.CreateDonorDialog",
-          controller: this
-        }).then(function (oDialog) {
-          oView.addDependent(oDialog);
-          return oDialog;
-        });
+      var oDialog = oView.byId("createDonorDialog");
+      if (!oDialog) {
+        MessageToast.show("Create dialog not found");
+        return;
       }
 
-      this._pDialog.then(function (oDialog) {
-        oView.getModel("create").setData(this._getEmptyCreateData(), true);
-        oDialog.open();
-      }.bind(this));
+      oView.getModel("create").setData(this._getEmptyCreateData(), true);
+
+      var oTabs = this._byFragId("createDonorTabs");
+      if (oTabs && oTabs.setSelectedKey) {
+        oTabs.setSelectedKey("BASIC");
+      }
+
+      oDialog.open();
     },
 
     onCloseCreateDialog: function () {
       var oDialog = this._getDialogById("createDonorDialog");
       if (oDialog) { oDialog.close(); }
 
-      // ينظّف أي "صفوف مؤقتة" لو فيه create انعمل وما اكتمل
       var oBinding = this._getListBinding();
       if (oBinding) {
         oBinding.refresh();
@@ -231,46 +232,142 @@ sap.ui.define([
       }
     },
 
-    onCountryChange: function () {
-      // binding يكفي
+    onSelectIndividual: function () {
+      this.getView().getModel("create").setProperty("/donorType", "INDIVIDUAL");
     },
 
-    // ✅ FIX: يقرأ donorType سواء من VBox أو من RadioButton (يطلع للأب)
-    onSelectDonorType: function (oEvent) {
-      var oSrc = oEvent.getSource();
-      var sType = "";
+    onSelectCorporate: function () {
+      this.getView().getModel("create").setProperty("/donorType", "CORPORATE");
+    },
 
-      // 1) لو الحدث جاي من VBox
-      if (oSrc && oSrc.data) {
-        sType = oSrc.data("donorType") || "";
+    /* ========= Phone by Country validation (NEW) ========= */
+
+    onCreateCountryChange: function () {
+      this._validatePhoneByCountry(true);
+    },
+
+    onPhoneLiveChange: function (oEvent) {
+      var oInput = oEvent.getSource();
+      var sValue = oInput.getValue() || "";
+
+      // يمنع الحروف (يسمح فقط أرقام و +)
+      var sClean = sValue.replace(/[^0-9+]/g, "");
+      if (sClean !== sValue) {
+        oInput.setValue(sClean);
       }
 
-      // 2) لو الحدث جاي من RadioButton: اطلع للأب لين تلقى donorType
-      if (!sType && oSrc && oSrc.getParent) {
-        var oP = oSrc.getParent();
-        while (oP && oP.getParent && !sType) {
-          if (oP.data) { sType = oP.data("donorType") || ""; }
-          oP = oP.getParent();
+      // تحقق لطيف أثناء الكتابة (ما يزعج كثير)
+      this._validatePhoneByCountry(false);
+    },
+
+    _validatePhoneByCountry: function (bHard) {
+      var oPhone = this._byFragId("createPhone");
+      var oCountry = this._byFragId("createCountry");
+      if (!oPhone || !oCountry) { return true; }
+
+      var sPhone = (oPhone.getValue() || "").trim();
+      var sCountry = (oCountry.getSelectedKey && oCountry.getSelectedKey()) || "";
+
+      // إذا فاضي.. خل required validation يتعامل معه
+      if (!sPhone) {
+        if (!bHard) {
+          oPhone.setValueState("None");
+          oPhone.setValueStateText("");
+        }
+        return true;
+      }
+
+      // قواعد أساسية (قدري تضيفين دول بسهولة)
+      var mRules = {
+        SA: { re: /^(?:\+9665\d{8}|05\d{8})$/, msg: "Saudi: +9665XXXXXXXX or 05XXXXXXXX" },
+        AE: { re: /^(?:\+9715\d{8}|05\d{8})$/, msg: "UAE: +9715XXXXXXXX or 05XXXXXXXX" },
+        QA: { re: /^(?:\+974)?\d{8}$/, msg: "Qatar: 8 digits (optional +974)" },
+        KW: { re: /^(?:\+965)?\d{8}$/, msg: "Kuwait: 8 digits (optional +965)" },
+        BH: { re: /^(?:\+973)?\d{8}$/, msg: "Bahrain: 8 digits (optional +973)" },
+        OM: { re: /^(?:\+968)?\d{8}$/, msg: "Oman: 8 digits (optional +968)" },
+        US: { re: /^(?:\+1)?\d{10}$/, msg: "US: 10 digits (optional +1)" },
+        GB: { re: /^(?:\+44)?\d{10,11}$/, msg: "UK: 10–11 digits (optional +44)" }
+      };
+
+      var oRule = mRules[sCountry] || { re: /^\+?\d{8,15}$/, msg: "Enter a valid phone number" };
+
+      if (!oRule.re.test(sPhone)) {
+        oPhone.setValueState("Error");
+        oPhone.setValueStateText(oRule.msg);
+        return false;
+      }
+
+      oPhone.setValueState("None");
+      oPhone.setValueStateText("");
+      return true;
+    },
+
+    _validateCreateDonor: function () {
+      var oView = this.getView();
+      var bValid = true;
+
+      // ✅ في الفراغمنت لازم _byFragId وليس oView.byId
+      function setErr(ctrl, msg) {
+        if (!ctrl || !ctrl.setValueState) { return; }
+        ctrl.setValueState("Error");
+        ctrl.setValueStateText(msg);
+        bValid = false;
+      }
+
+      function clear(ctrl) {
+        if (!ctrl || !ctrl.setValueState) { return; }
+        ctrl.setValueState("None");
+        ctrl.setValueStateText("");
+      }
+
+      var oFirst = this._byFragId("createFirstName");
+      var oLast = this._byFragId("createLastName");
+      var oEmail = this._byFragId("createEmail");
+      var oPhone = this._byFragId("createPhone");
+      var oCountry = this._byFragId("createCountry");
+
+      [oFirst, oLast, oEmail, oPhone, oCountry].forEach(clear);
+
+      var sFirst = (oFirst && oFirst.getValue && oFirst.getValue() || "").trim();
+      var sLast = (oLast && oLast.getValue && oLast.getValue() || "").trim();
+      var sEmail = (oEmail && oEmail.getValue && oEmail.getValue() || "").trim();
+      var sPhone = (oPhone && oPhone.getValue && oPhone.getValue() || "").trim();
+      var sCountry = (oCountry && oCountry.getSelectedKey && oCountry.getSelectedKey()) || "";
+
+      if (!sFirst) setErr(oFirst, "First Name is required");
+      if (!sLast) setErr(oLast, "Last Name is required");
+      if (!sEmail) setErr(oEmail, "Email is required");
+      if (!sPhone) setErr(oPhone, "Phone is required");
+      if (!sCountry) setErr(oCountry, "Country is required");
+
+      if (sEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sEmail)) {
+        setErr(oEmail, "Enter a valid email");
+      }
+
+      // ✅ تحقق الجوال حسب الدولة (Hard عند الحفظ)
+      if (!this._validatePhoneByCountry(true)) {
+        bValid = false;
+      }
+
+      if (!bValid) {
+        var oTabs = this._byFragId("createDonorTabs");
+        if (oTabs && oTabs.setSelectedKey) {
+          oTabs.setSelectedKey("BASIC");
         }
       }
 
-      if (!sType) {
-        MessageToast.show("Could not detect Donor Type");
+      return bValid;
+    },
+
+    onCreateSaveDonor: function () {
+      if (!this._validateCreateDonor()) {
+        MessageToast.show("Please fix the highlighted fields");
         return;
       }
 
-      this.getView().getModel("create").setProperty("/donorType", sType);
-    },
-
-    // ✅ FIX: لا submitBatch("$$auto") — نخلي created() هو الحكم ثم نقفل الديالوق
-    onCreateSaveDonor: function () {
       var oViewModel = this.getView().getModel("view");
       var oCreate = this.getView().getModel("create").getData();
 
-      if (!oCreate.email || !oCreate.phone) {
-        MessageToast.show("Email and Phone are required");
-        return;
-      }
       if (!oCreate.donorType) {
         MessageToast.show("Please select Donor Type");
         return;
@@ -285,7 +382,6 @@ sap.ui.define([
         return;
       }
 
-      // منع الضغط مرتين
       if (oViewModel.getProperty("/saving")) { return; }
       oViewModel.setProperty("/saving", true);
 
@@ -305,7 +401,6 @@ sap.ui.define([
 
       oContext.created().then(function () {
         MessageToast.show("Saved ✅");
-
         this.onCloseCreateDialog();
         this.getView().getModel("create").setData(this._getEmptyCreateData(), true);
 

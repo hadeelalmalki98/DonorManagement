@@ -9,208 +9,250 @@
     contentWidth="62rem"
     draggable="true"
     resizable="false"
-    verticalScrolling="true"
-    horizontalScrolling="false">
+    verticalScrolling="true">
 
     <customHeader>
-      <Bar class="dmCreateHeaderBar">
+      <Bar id="createDonorHeaderBar" class="dmCreateHeaderBar">
         <contentLeft>
           <HBox alignItems="Center" class="dmCreateHeaderLeft">
             <Avatar
+              src="sap-icon://add"
+              backgroundColor="Accent6"
               displayShape="Circle"
               displaySize="S"
-              backgroundColor="Accent6"
-              icon="sap-icon://add"
               class="dmCreateHeaderIcon"/>
-            <VBox class="dmCreateHeaderText">
+            <VBox class="sapUiSmallMarginBegin dmCreateHeaderText">
               <Title text="Add New Donor" level="H2" class="dmCreateTitle"/>
               <Text text="Create a new donor profile" class="dmCreateSubTitle"/>
             </VBox>
           </HBox>
         </contentLeft>
-
         <contentRight>
-          <Button
-            icon="sap-icon://decline"
-            type="Transparent"
-            press=".onCloseCreateDialog"
-            class="dmCreateCloseBtn"/>
+          <Button icon="sap-icon://decline" type="Transparent" press="onCloseCreateDialog"/>
         </contentRight>
       </Bar>
     </customHeader>
 
     <content>
-      <VBox width="100%" class="dmCreateContent">
+      <IconTabBar id="createDonorTabs" expandable="false" selectedKey="BASIC">
+        <items>
 
-        <IconTabBar
-          id="createDonorTabs"
-          expandable="false"
-          headerMode="Inline"
-          class="dmCreateTabBar">
+          <!-- ================= TAB 1: BASIC INFO ================= -->
+          <IconTabFilter text="1  Basic Info" key="BASIC">
+            <f:SimpleForm layout="ResponsiveGridLayout" editable="true">
 
-          <items>
-            <!-- TAB 1: Basic Info -->
-            <IconTabFilter text="1  Basic Info" key="BASIC" class="dmCreateTab">
-              <VBox class="dmFormBlock" width="100%">
+              <Label text="First Name" required="true"/>
+              <Input
+                id="createFirstName"
+                value="{create>/firstName}"
+                placeholder="Enter first name"
+                required="true"/>
 
-                <f:SimpleForm
-                  editable="true"
-                  layout="ResponsiveGridLayout"
-                  labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
-                  adjustLabelSpan="false"
-                  emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
-                  columnsXL="2" columnsL="2" columnsM="2"
-                  class="dmSimpleForm">
+              <Label text="Last Name" required="true"/>
+              <Input
+                id="createLastName"
+                value="{create>/lastName}"
+                placeholder="Enter last name"
+                required="true"/>
 
-                  <f:content>
+              <Label text="Email" required="true"/>
+              <Input
+                id="createEmail"
+                value="{create>/email}"
+                type="Email"
+                placeholder="email@example.com"
+                required="true"/>
 
-                    <Label text="First Name *"/>
-                    <Input value="{create>/firstName}" placeholder="Enter first name" required="true"/>
+              <Label text="Phone" required="true"/>
+              <Input
+                id="createPhone"
+                value="{create>/phone}"
+                type="Tel"
+                required="true"
+                valueLiveUpdate="true"
+                liveChange="onPhoneLiveChange"
+                placeholder="{
+                  = ${create>/country} === 'SA' ? '+9665XXXXXXXX / 05XXXXXXXX' :
+                    (${create>/country} === 'AE' ? '+9715XXXXXXXX / 05XXXXXXXX' :
+                    (${create>/country} === 'US' ? '+1XXXXXXXXXX' :
+                    (${create>/country} === 'GB' ? '+44XXXXXXXXXX' :
+                    '+XXXXXXXXXXX' )))
+                }"/>
 
-                    <Label text="Last Name *"/>
-                    <Input value="{create>/lastName}" placeholder="Enter last name" required="true"/>
+            </f:SimpleForm>
+          </IconTabFilter>
 
-                    <Label text="Email *"/>
-                    <Input value="{create>/email}" type="Email" placeholder="email@example.com" required="true"/>
+          <!-- ================= TAB 2: LOCATION ================= -->
+          <IconTabFilter text="2  Location" key="LOCATION">
+            <f:SimpleForm layout="ResponsiveGridLayout" editable="true">
 
-                    <Label text="Phone *"/>
-                    <Input value="{create>/phone}" type="Tel" placeholder="+966 5X XXX XXXX" required="true"/>
+              <Label text="Country" required="true"/>
 
-                  </f:content>
-                </f:SimpleForm>
+              <Select
+                id="createCountry"
+                selectedKey="{create>/country}"
+                width="100%"
+                forceSelection="false"
+                required="true"
+                change="onCreateCountryChange">
 
-              </VBox>
-            </IconTabFilter>
+                <items>
+                  <!-- GCC -->
+                  <core:Item key="SA" text="Saudi Arabia"/>
+                  <core:Item key="AE" text="United Arab Emirates"/>
+                  <core:Item key="QA" text="Qatar"/>
+                  <core:Item key="KW" text="Kuwait"/>
+                  <core:Item key="BH" text="Bahrain"/>
+                  <core:Item key="OM" text="Oman"/>
 
-            <!-- TAB 2: Location -->
-            <IconTabFilter text="2  Location" key="LOCATION" class="dmCreateTab">
-              <VBox class="dmFormBlock" width="100%">
+                  <!-- MENA -->
+                  <core:Item key="EG" text="Egypt"/>
+                  <core:Item key="JO" text="Jordan"/>
+                  <core:Item key="LB" text="Lebanon"/>
+                  <core:Item key="MA" text="Morocco"/>
+                  <core:Item key="TN" text="Tunisia"/>
+                  <core:Item key="DZ" text="Algeria"/>
+                  <core:Item key="IQ" text="Iraq"/>
 
-                <f:SimpleForm
-                  editable="true"
-                  layout="ResponsiveGridLayout"
-                  labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
-                  adjustLabelSpan="false"
-                  emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
-                  columnsXL="2" columnsL="2" columnsM="2"
-                  class="dmSimpleForm">
+                  <!-- Europe -->
+                  <core:Item key="GB" text="United Kingdom"/>
+                  <core:Item key="FR" text="France"/>
+                  <core:Item key="DE" text="Germany"/>
+                  <core:Item key="IT" text="Italy"/>
+                  <core:Item key="ES" text="Spain"/>
+                  <core:Item key="NL" text="Netherlands"/>
+                  <core:Item key="CH" text="Switzerland"/>
 
-                  <f:content>
+                  <!-- Americas -->
+                  <core:Item key="US" text="United States"/>
+                  <core:Item key="CA" text="Canada"/>
+                  <core:Item key="MX" text="Mexico"/>
+                  <core:Item key="BR" text="Brazil"/>
 
-                    <Label text="Country *"/>
-                    <Select selectedKey="{create>/country}" change=".onCountryChange" required="true">
-                      <items>
-                        <core:Item key="SA" text="Saudi Arabia"/>
-                        <core:Item key="US" text="United States"/>
-                        <core:Item key="AE" text="United Arab Emirates"/>
-                        <core:Item key="GB" text="United Kingdom"/>
-                      </items>
-                    </Select>
+                  <!-- Asia -->
+                  <core:Item key="IN" text="India"/>
+                  <core:Item key="PK" text="Pakistan"/>
+                  <core:Item key="BD" text="Bangladesh"/>
+                  <core:Item key="CN" text="China"/>
+                  <core:Item key="JP" text="Japan"/>
+                  <core:Item key="KR" text="South Korea"/>
+                  <core:Item key="MY" text="Malaysia"/>
+                  <core:Item key="ID" text="Indonesia"/>
+                  <core:Item key="TR" text="Turkey"/>
 
-                    <Label text="State / Province"/>
-                    <Input value="{create>/stateProvince}" placeholder="State / Province"/>
+                  <!-- Oceania -->
+                  <core:Item key="AU" text="Australia"/>
+                  <core:Item key="NZ" text="New Zealand"/>
 
-                    <Label text="City"/>
-                    <Input value="{create>/city}" placeholder="City"/>
+                  <core:Item key="OTHER" text="Other"/>
+                </items>
+              </Select>
 
-                    <Label text="Postal Code"/>
-                    <Input value="{create>/postalCode}" placeholder="Postal Code"/>
+              <Label text="State / Province"/>
+              <Input
+                id="createStateProvince"
+                value="{create>/stateProvince}"
+                placeholder="State / Province"/>
 
-                    <Label text="Address"/>
-                    <Input value="{create>/address}" placeholder="Street, building, etc."/>
+              <Label text="City"/>
+              <Input
+                id="createCity"
+                value="{create>/city}"
+                placeholder="City"/>
 
-                  </f:content>
-                </f:SimpleForm>
+              <Label text="Postal Code"/>
+              <Input
+                id="createPostalCode"
+                value="{create>/postalCode}"
+                placeholder="Postal Code"/>
 
-              </VBox>
-            </IconTabFilter>
+              <Label text="Address"/>
+              <Input
+                id="createAddress"
+                value="{create>/address}"
+                placeholder="Street, building, etc."/>
 
-            <!-- TAB 3: Donor Type -->
-            <IconTabFilter text="3  Donor Type" key="TYPE" class="dmCreateTab">
-              <VBox class="dmFormBlock" width="100%">
+            </f:SimpleForm>
+          </IconTabFilter>
 
-                <HBox justifyContent="Start" alignItems="Center" class="dmSectionHeader">
-                  <Title text="Donor Type *" level="H4" class="dmSectionTitle"/>
-                </HBox>
+          <!-- ================= TAB 3: DONOR TYPE (CARDS) ================= -->
+          <IconTabFilter text="3  Donor Type" key="TYPE">
+            <VBox class="sapUiSmallMargin">
 
-                <HBox class="dmTypeCardsRow" wrap="Wrap" justifyContent="Start" alignItems="Stretch">
+              <Text text="Donor Type *" class="sapUiSmallMarginBottom"/>
 
-                  <!-- Individual Card -->
-                  <VBox
-                    id="cardIndividual"
-                    class="dmTypeCard"
-                    press=".onSelectDonorType"
-                    role="button"
-                    tabindex="0">
-                    <customData>
-                      <core:CustomData key="donorType" value="INDIVIDUAL"/>
-                    </customData>
+              <HBox class="dmTypeCardsRow" justifyContent="Center" wrap="Wrap">
 
-                    <VBox class="dmTypeCardInner" alignItems="Center" justifyContent="Center">
-                      <core:Icon src="sap-icon://person-placeholder" class="dmTypeCardIcon"/>
-                      <Title text="Individual" level="H5" class="dmTypeCardTitle"/>
-                      <Text text="Personal donor" class="dmTypeCardSub"/>
-                    </VBox>
+                <!-- Individual Card -->
+                <VBox
+                  class="dmTypeCard"
+                  width="16rem"
+                  alignItems="Center"
+                  tooltip="Select Individual">
 
-                    <RadioButton
-                      groupName="donorType"
-                      select=".onSelectDonorType"
-                      selected="{= ${create>/donorType} === 'INDIVIDUAL' }"
-                      class="dmTypeCardRadio"/>
-                  </VBox>
+                  <Avatar
+                    src="sap-icon://person-placeholder"
+                    displayShape="Circle"
+                    displaySize="M"
+                    backgroundColor="Accent6"
+                    class="dmTypeCardIcon"/>
 
-                  <!-- Corporate Card -->
-                  <VBox
-                    id="cardCorporate"
-                    class="dmTypeCard"
-                    press=".onSelectDonorType"
-                    role="button"
-                    tabindex="0">
-                    <customData>
-                      <core:CustomData key="donorType" value="CORPORATE"/>
-                    </customData>
+                  <Title text="Individual" level="H4" class="sapUiSmallMarginTop"/>
+                  <Text text="Personal donor" class="sapUiTinyMarginTop"/>
 
-                    <VBox class="dmTypeCardInner" alignItems="Center" justifyContent="Center">
-                      <core:Icon src="sap-icon://building" class="dmTypeCardIcon"/>
-                      <Title text="Corporate" level="H5" class="dmTypeCardTitle"/>
-                      <Text text="Business entity" class="dmTypeCardSub"/>
-                    </VBox>
+                  <RadioButton
+                    groupName="createDonorType"
+                    selected="{= ${create>/donorType} === 'INDIVIDUAL' }"
+                    select="onSelectIndividual"
+                    class="sapUiSmallMarginTop"/>
+                </VBox>
 
-                    <RadioButton
-                      groupName="donorType"
-                      select=".onSelectDonorType"
-                      selected="{= ${create>/donorType} === 'CORPORATE' }"
-                      class="dmTypeCardRadio"/>
-                  </VBox>
+                <!-- Corporate Card -->
+                <VBox
+                  class="dmTypeCard"
+                  width="16rem"
+                  alignItems="Center"
+                  tooltip="Select Corporate">
 
-                </HBox>
+                  <Avatar
+                    src="sap-icon://building"
+                    displayShape="Circle"
+                    displaySize="M"
+                    backgroundColor="Accent6"
+                    class="dmTypeCardIcon"/>
 
-                <HBox class="dmHniRow" alignItems="Center">
-                  <CheckBox
-                    id="hniCheck"
-                    text="HNI (High Net Worth Individual)"
-                    selected="{create>/hni}"
-                    class="dmHniBox"/>
-                </HBox>
+                  <Title text="Corporate" level="H4" class="sapUiSmallMarginTop"/>
+                  <Text text="Business entity" class="sapUiTinyMarginTop"/>
 
-              </VBox>
-            </IconTabFilter>
+                  <RadioButton
+                    groupName="createDonorType"
+                    selected="{= ${create>/donorType} === 'CORPORATE' }"
+                    select="onSelectCorporate"
+                    class="sapUiSmallMarginTop"/>
+                </VBox>
 
-          </items>
+              </HBox>
 
-        </IconTabBar>
+              <CheckBox
+                id="createHNI"
+                text="HNI (High Net Worth Individual)"
+                selected="{create>/hni}"
+                class="sapUiSmallMarginTop"/>
 
-      </VBox>
+            </VBox>
+          </IconTabFilter>
+
+        </items>
+      </IconTabBar>
     </content>
 
     <beginButton>
-      <Button text="Cancel" type="Default" press=".onCloseCreateDialog" class="dmCreateCancelBtn"/>
+      <Button text="Cancel" press="onCloseCreateDialog"/>
     </beginButton>
 
     <endButton>
-      <Button text="Save" type="Emphasized" press=".onCreateSaveDonor" class="dmCreatePrimaryBtn"/>
+      <Button text="Save" type="Emphasized" press="onCreateSaveDonor"/>
     </endButton>
 
   </Dialog>
-
 </core:FragmentDefinition>

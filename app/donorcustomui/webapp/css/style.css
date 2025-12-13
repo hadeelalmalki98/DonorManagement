@@ -1192,3 +1192,531 @@
   border-radius: 16px;
 }
 .dmTypeTile { width: 48%; border-radius: 16px; }
+/* =========================
+   Create Donor Dialog - Header
+   ========================= */
+
+.dmCreateDialog .sapMDialogScrollCont {
+  padding: 0; /* عشان الهيدر يطلع نظيف وملاصق */
+}
+
+.dmCreateDialog .dmCreateHeaderBar {
+  background: #f5f2ff;            /* نفس اللافندر الفاتح */
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  padding: 0.75rem 1rem;
+}
+
+.dmCreateDialog .dmCreateHeaderLeft {
+  gap: 0.75rem;
+}
+
+.dmCreateDialog .dmCreateHeaderIcon .sapFAvatar {
+  width: 3.25rem !important;
+  height: 3.25rem !important;
+  border-radius: 18px !important; /* مربع دائري مثل اللي عندك */
+}
+
+.dmCreateDialog .dmCreateTitle {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.dmCreateDialog .dmCreateSubTitle {
+  color: rgba(0,0,0,0.55);
+  margin-top: 0.15rem;
+}
+
+/* =========================
+   Donor Type Cards
+   ========================= */
+
+.dmCreateDialog .dmTypeCardsRow {
+  gap: 2.25rem;
+  margin-top: 0.25rem;
+}
+
+.dmCreateDialog .dmTypeCard {
+  background: #fff;
+  border-radius: 18px;
+  padding: 1.25rem 1.25rem 1.1rem;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.04);
+  transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+.dmCreateDialog .dmTypeCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.11);
+  border-color: rgba(120,80,255,0.18);
+}
+
+.dmCreateDialog .dmTypeCardIconWrap {
+  margin-bottom: 0.85rem;
+}
+
+.dmCreateDialog .dmTypeCardIconWrap .sapFAvatar {
+  width: 3.1rem !important;
+  height: 3.1rem !important;
+  border-radius: 999px !important;
+  background: #dff0ff !important; /* الدائرة الزرقاء الفاتحة */
+}
+
+.dmCreateDialog .dmTypeCard .sapMTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.dmCreateDialog .dmTypeCard .sapMText {
+  color: rgba(0,0,0,0.62);
+}
+
+/* يثبت الراديو تحت مثل الصورة */
+.dmCreateDialog .dmTypeCard .sapMRb {
+  margin-top: 0.9rem;
+}
+
+/* =========================
+   Optional: Tabs spacing looks cleaner
+   ========================= */
+
+.dmCreateDialog .sapMITBHead {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+/* ===== Make dialog look like your mock (rounded + clean shadow) ===== */
+.dmCreateDialog .sapMDialogSection,
+.dmCreateDialog .sapMDialog {
+  border-radius: 18px !important;
+  overflow: hidden;
+}
+
+.dmCreateDialog .sapMDialog {
+  box-shadow: 0 18px 60px rgba(0,0,0,0.18) !important;
+}
+
+/* ===== Header sizing + typography exactly ===== */
+.dmCreateDialog .dmCreateHeaderBar {
+  padding: 18px 22px !important;
+}
+
+.dmCreateDialog .dmCreateHeaderIcon .sapFAvatar {
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 16px !important;
+  background: #efeaff !important; /* lavender block */
+}
+
+.dmCreateDialog .dmCreateTitle {
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.2px;
+}
+
+.dmCreateDialog .dmCreateSubTitle {
+  font-size: 15px !important;
+  margin-top: 6px !important;
+  color: rgba(0,0,0,0.55) !important;
+}
+
+/* close button on the right same position */
+.dmCreateDialog .dmCreateHeaderBar .sapMBtn {
+  margin-right: 6px;
+}
+
+/* ===== Tabs: spacing + underline like your design ===== */
+.dmCreateDialog .sapMITBHead {
+  padding: 0 18px !important;
+}
+
+.dmCreateDialog .sapMITBFilter {
+  margin-right: 18px !important;
+}
+
+.dmCreateDialog .sapMITBSelected .sapMITBText {
+  font-weight: 700 !important;
+}
+
+.dmCreateDialog .sapMITBSelected .sapMITBFilterDefault {
+  border-bottom: 3px solid #0a6ed1 !important; /* SAP blue underline */
+}
+
+.dmCreateDialog .sapMITBFilterDefault {
+  padding-bottom: 10px !important;
+}
+
+/* ===== Donor type cards: exact size/spacing + radio placement ===== */
+.dmCreateDialog .dmTypeCardsRow {
+  justify-content: center !important;
+  gap: 52px !important;
+  margin-top: 10px !important;
+}
+
+.dmCreateDialog .dmTypeCard {
+  width: 360px !important;
+  min-height: 270px !important;
+  border-radius: 22px !important;
+  padding: 28px 28px 22px !important;
+}
+
+.dmCreateDialog .dmTypeCardIconWrap .sapFAvatar {
+  width: 60px !important;
+  height: 60px !important;
+  background: #dff0ff !important;
+}
+
+.dmCreateDialog .dmTypeCard .sapMRb {
+  margin-top: 22px !important;
+}
+
+/* HNI checkbox sits a bit lower/left like your screenshot */
+.dmCreateDialog #createHNI {
+  margin-top: 24px !important;
+}
+/* ===== FIX SIZES: header too big + cards too big + icon not centered ===== */
+
+/* 1) Header أصغر */
+.dmCreateDialog .dmCreateHeaderBar{
+  padding: 12px 16px !important;
+}
+
+.dmCreateDialog .dmCreateHeaderIcon .sapFAvatar{
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 14px !important;
+}
+
+.dmCreateDialog .dmCreateTitle{
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+}
+
+.dmCreateDialog .dmCreateSubTitle{
+  font-size: 13px !important;
+  margin-top: 4px !important;
+}
+
+/* 2) Cards أصغر */
+.dmCreateDialog .dmTypeCardsRow{
+  gap: 32px !important;
+  margin-top: 6px !important;
+}
+
+.dmCreateDialog .dmTypeCard{
+  width: 300px !important;
+  min-height: 210px !important;
+  padding: 20px 20px 16px !important;
+  border-radius: 18px !important;
+}
+
+/* 3) Center the icon bubble inside the card */
+.dmCreateDialog .dmTypeCardIconWrap{
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin-bottom: 12px !important;
+}
+
+.dmCreateDialog .dmTypeCardIconWrap .sapFAvatar{
+  width: 52px !important;
+  height: 52px !important;
+  margin: 0 auto !important;
+}
+
+/* (اختياري) خل العنوان والنص يطلعون وسط تحت الأيقونة */
+.dmCreateDialog .dmTypeCard .sapMTitle,
+.dmCreateDialog .dmTypeCard .sapMText{
+  text-align: center !important;
+}
+
+/* radio تحت يكون بالوسط */
+.dmCreateDialog .dmTypeCard .sapMRb{
+  display: flex !important;
+  justify-content: center !important;
+  margin-top: 14px !important;
+}
+/* Center text properly inside donor type cards */
+
+.dmCreateDialog .dmTypeCard{
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;   /* يوسّط كل العناصر */
+}
+
+.dmCreateDialog .dmTypeCard .sapMTitle,
+.dmCreateDialog .dmTypeCard .sapMText{
+  width: 100% !important;
+  text-align: center !important;
+}
+
+/* إذا تبين مسافة أحلى بين العنوان والوصف */
+.dmCreateDialog .dmTypeCard .sapMTitle{
+  margin-top: 6px !important;
+}
+
+.dmCreateDialog .dmTypeCard .sapMText{
+  margin-top: 4px !important;
+}
+/* Reduce height only for Donor Type tab content */
+.dmCreateDialog
+  .sapMITBContent[aria-hidden="false"]{
+  min-height: unset !important;
+}
+/* Reduce padding inside IconTabBar content */
+.dmCreateDialog .sapMITBContainerContent{
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+}
+.dmCreateDialog .dmTypeCard{
+  margin-bottom: 0.5rem !important;
+}
+.dmCreateDialog
+  .sapMITBContent[aria-hidden="false"]
+  .dmDonorTypeWrapper{
+  max-height: 320px;
+}
+/* ============================= */
+/* Fix extra space in Donor Type tab */
+/* ============================= */
+
+/* قللي padding العام داخل الدايلوق */
+.dmCreateDialog .sapMDialogScrollCont {
+  padding-bottom: 0 !important;
+}
+
+/* قللي المسافة داخل IconTabFilter */
+.dmCreateDialog .sapMITBContent {
+  padding-bottom: 0 !important;
+}
+
+/* قللي المسافة أسفل محتوى التاب */
+.dmCreateDialog .sapMITBContainerContent {
+  padding-bottom: 0 !important;
+}
+
+/* صف الكروت */
+.dmTypeCardsRow {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* الكارد نفسه */
+.dmTypeCard {
+  margin-bottom: 0.5rem !important;
+}
+
+/* HNI checkbox */
+# createHNI,
+# createHNI.sapMCb {
+  margin-bottom: 0 !important;
+}
+
+/* آخر VBox داخل التاب */
+.dmCreateDialog .sapUiSmallMargin {
+  margin-bottom: 0 !important;
+}
+
+/* ============================= */
+/* Donor Details – Reduce spacing */
+/* ============================= */
+
+/* المسافة بين السيكشنات */
+.dmDetailsSection {
+  margin-bottom: 1rem !important;
+}
+
+/* عنوان السيكشن */
+.dmDetailsSectionTitle {
+  margin-bottom: 0.5rem !important;
+  padding-bottom: 0.25rem !important;
+}
+
+/* المحتوى داخل السيكشن */
+.dmDetailsSectionContent {
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+}
+
+/* عناصر الحقول (Email / Phone / Location ...) */
+.dmDetailsField {
+  margin-bottom: 0.5rem !important;
+}
+
+/* الكارد العام */
+.dmDetailsCard {
+  padding: 1rem !important;
+}
+/* ============================= */
+/* Donor Details – Reduce spacing */
+/* ============================= */
+
+/* المسافة بين السيكشنات */
+.dmDetailsSection {
+  margin-bottom: 1rem !important;
+}
+
+/* عنوان السيكشن */
+.dmDetailsSectionTitle {
+  margin-bottom: 0.5rem !important;
+  padding-bottom: 0.25rem !important;
+}
+
+/* المحتوى داخل السيكشن */
+.dmDetailsSectionContent {
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+}
+
+/* عناصر الحقول (Email / Phone / Location ...) */
+.dmDetailsField {
+  margin-bottom: 0.5rem !important;
+}
+
+/* الكارد العام */
+.dmDetailsCard {
+  padding: 1rem !important;
+}
+/* ============================= */
+/* Donor Details – Reduce spacing */
+/* ============================= */
+/* ===== Compact Edit Donor Dialog ===== */
+
+/* قلل المسافات داخل الفورم */
+.dmEditCompactForm .sapUiFormResGrid > div {
+  padding-bottom: 0.25rem !important;
+}
+
+/* تقليل المسافة بين Label و Input */
+.dmEditCompactForm .sapUiFormElement {
+  margin-bottom: 0.25rem !important;
+}
+
+/* تقليل المسافة بين السيكشنات */
+.dmEditCompactForm .sapUiFormTitle,
+.dmEditCompactForm .sapMTitle {
+  margin-bottom: 0.5rem !important;
+}
+
+/* Panels */
+.sapMPanelContent {
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+}
+/* ===== Edit Dialog compact spacing ===== */
+
+/* قلل padding داخل محتوى الدايالوق */
+.dmEditDialog .sapMDialogScrollCont {
+  padding: 0.75rem 1rem !important;
+}
+
+/* قلل padding الافتراضي داخل Panels */
+.dmEditDialog .sapMPanelContent {
+  padding: 0.75rem 1rem !important;
+}
+
+/* يقلل المسافات بين عناصر SimpleForm (الأهم) */
+.dmEditDialog .sapUiFormResGridCont > div {
+  padding-bottom: 0.35rem !important;
+}
+
+/* يقلل المسافة بين Sections (Location / Type...) */
+.dmEditDialog .sapUiSmallMarginTop {
+  margin-top: 0.5rem !important;
+}
+.dmEditDialog .sapUiSmallMarginBottom {
+  margin-bottom: 0.5rem !important;
+}
+/* ===============================
+   Edit Donor – Reduce Section Spacing
+   =============================== */
+
+.dmEditDialog .sapMPanel {
+  margin-top: 0.5rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.dmEditDialog .sapMPanelHeading {
+  padding-bottom: 0.25rem !important;
+}
+
+.dmEditDialog .sapMPanelContent {
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+}
+/* ===============================
+   Donor Status Colors
+   =============================== */
+
+/* Inactive status → light red */
+.dmDonorStatusInactive,
+.dmStatusInactive {
+  background-color: #fdecea !important; /* light red */
+  color: #b42318 !important;           /* red text */
+  border-color: #f5c2c7 !important;
+}
+
+
+/* ===============================
+   Donor Status Colors
+   =============================== */
+
+/* Inactive status → light red */
+.dmDonorStatusInactive,
+.dmStatusInactive {
+  background-color: #fdecea !important; /* light red */
+  color: #b42318 !important;           /* red text */
+  border-color: #f5c2c7 !important;
+}
+
+/* Active status → keep green (optional explicit) */
+.dmDonorStatusActive,
+.dmStatusActive {
+  background-color: #e7f6ec !important; /* light green */
+  color: #107e3e !important;
+  border-color: #b7e4c7 !important;
+}
+/* ===============================
+   Inactive status – light red background
+   =============================== */
+
+/* ObjectStatus داخل قائمة المتبرعين */
+.dmDonorStatusBadge.sapMObjStatusWarning {
+  background-color: #fdecea !important; /* أحمر فاتح */
+  color: #b42318 !important;            /* نص أحمر */
+  border-color: #f5c2c7 !important;
+}
+/* =========================================
+   Inactive badge background -> light red
+   (covers multiple UI5 class variants)
+   ========================================= */
+
+/* أولاً: خلّي الـbadge بشكل "chip" قابل للتلوين (إذا كان عندك ستايل سابق تجاهليه) */
+.dmDonorStatusBadge {
+  border-radius: 999px !important;
+  padding: 0.15rem 0.6rem !important;
+}
+
+/* Inactive = Warning (أو IndicationWarning) */
+.dmDonorStatusBadge.sapMObjStatusWarning,
+.dmDonorStatusBadge.sapMObjStatusStateWarning,
+.dmDonorStatusBadge.sapMObjStatusIndicationWarning {
+  background: #fdecea !important;   /* أحمر فاتح */
+  color: #b42318 !important;        /* نص أحمر */
+  border: 1px solid #f5c2c7 !important;
+}
+
+/* لو النص نفسه ما تغيّر بسبب span داخلي */
+.dmDonorStatusBadge.sapMObjStatusWarning .sapMObjStatusText,
+.dmDonorStatusBadge.sapMObjStatusStateWarning .sapMObjStatusText,
+.dmDonorStatusBadge.sapMObjStatusIndicationWarning .sapMObjStatusText {
+  color: #b42318 !important;
+}
+/* Inactive = Error */
+.dmDonorStatusBadge.sapMObjStatusError,
+.dmDonorStatusBadge.sapMObjStatusStateError,
+.dmDonorStatusBadge.sapMObjStatusIndicationError {
+  background: #fdecea !important;
+  color: #b42318 !important;
+  border: 1px solid #f5c2c7 !important;
+}

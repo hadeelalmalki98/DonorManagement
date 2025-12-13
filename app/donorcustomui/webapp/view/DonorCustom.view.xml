@@ -49,7 +49,7 @@
       <HBox class="dmKpiRow">
         <VBox class="dmKpiCard">
           <HBox alignItems="Center" class="dmKpiCardInner">
-            <Avatar displayShape="Circle" displaySize="S" icon="sap-icon://customer" class="dmKpiIcon dmKpiIconTotal"/>
+            <Avatar displayShape="Circle" displaySize="S" src="sap-icon://customer" class="dmKpiIcon dmKpiIconTotal"/>
             <VBox>
               <Text text="Total Donors" class="dmKpiLabel"/>
               <Title text="{view>/totalCount}" level="H2" class="dmKpiValue"/>
@@ -59,7 +59,7 @@
 
         <VBox class="dmKpiCard">
           <HBox alignItems="Center" class="dmKpiCardInner">
-            <Avatar displayShape="Circle" displaySize="S" icon="sap-icon://group" class="dmKpiIcon dmKpiIconActive"/>
+            <Avatar displayShape="Circle" displaySize="S" src="sap-icon://group" class="dmKpiIcon dmKpiIconActive"/>
             <VBox>
               <Text text="Active Donors" class="dmKpiLabel"/>
               <Title text="{view>/activeCount}" level="H2" class="dmKpiValue"/>
@@ -79,7 +79,6 @@
         class="dmSectionLabel"
         text="{= 'Showing ' + ${view>/shownCount} + ' of ' + ${view>/totalCount} + ' donors' }"/>
 
-      <!-- ✅ IMPORTANT: EntitySet = /Donor + force select ID -->
       <List
         id="donorList"
         items="{
@@ -140,13 +139,10 @@
                 </VBox>
               </HBox>
 
+              <!-- ✅ رجعناها زي قبل -->
               <VBox class="dmDonorRight" alignItems="End">
-                <Text
-                  text="{= ${totalDonatedAmount} ? ${totalDonatedAmount} : '0' }"
-                  class="dmDonorAmount"/>
-                <Text
-                  text="{= (${totalDonationsCount} || 0) + ' donations' }"
-                  class="dmDonorDonations"/>
+                <Text text="{= ${totalDonatedAmount} ? ${totalDonatedAmount} : '0' }" class="dmDonorAmount"/>
+                <Text text="{= (${totalDonationsCount} || 0) + ' donations' }" class="dmDonorDonations"/>
               </VBox>
 
             </HBox>
@@ -156,5 +152,10 @@
       </List>
 
     </VBox>
+
+    <dependents>
+      <core:Fragment fragmentName="com.deel.donor.donorcustomui.fragment.CreateDonorDialog" type="XML"/>
+    </dependents>
+
   </Page>
 </mvc:View>

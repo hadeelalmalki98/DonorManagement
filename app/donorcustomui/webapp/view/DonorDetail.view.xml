@@ -14,7 +14,7 @@
       <VBox class="sapUiSmallMargin" width="100%">
 
         <!-- ===== Header ===== -->
-        <HBox alignItems="Center" class="sapUiSmallMarginBottom">
+        <HBox alignItems="Center" class="sapUiTinyMarginBottom">
           <Avatar
             displayShape="Circle"
             displaySize="L"
@@ -32,44 +32,69 @@
         </HBox>
 
         <!-- ===== Contact ===== -->
-        <Panel headerText="Contact" expandable="false">
+        <Panel headerText="Contact" expandable="false" class="dmDetailsPanel">
           <VBox class="sapUiSmallMargin">
             <Label text="Email"/>
             <Text text="{email}"/>
 
-            <Label text="Phone" class="sapUiSmallMarginTop"/>
+            <Label text="Phone" class="sapUiTinyMarginTop"/>
             <Text text="{phone}"/>
           </VBox>
         </Panel>
 
         <!-- ===== Location ===== -->
-        <Panel headerText="Location" expandable="false" class="sapUiSmallMarginTop">
+        <Panel headerText="Location" expandable="false" class="dmDetailsPanel sapUiSmallMarginTop">
           <VBox class="sapUiSmallMargin">
             <Label text="Country"/>
             <Text text="{country}"/>
 
-            <Label text="State / Province" class="sapUiSmallMarginTop"/>
+            <Label text="State / Province" class="sapUiTinyMarginTop"/>
             <Text text="{stateProvince}"/>
 
-            <Label text="City" class="sapUiSmallMarginTop"/>
+            <Label text="City" class="sapUiTinyMarginTop"/>
             <Text text="{city}"/>
 
-            <Label text="Postal Code" class="sapUiSmallMarginTop"/>
+            <Label text="Postal Code" class="sapUiTinyMarginTop"/>
             <Text text="{postalCode}"/>
 
-            <Label text="Address" class="sapUiSmallMarginTop"/>
+            <Label text="Address" class="sapUiTinyMarginTop"/>
             <Text text="{address}"/>
           </VBox>
         </Panel>
 
         <!-- ===== Type ===== -->
-        <Panel headerText="Type" expandable="false" class="sapUiSmallMarginTop">
+        <Panel headerText="Type" expandable="false" class="dmDetailsPanel sapUiSmallMarginTop">
           <VBox class="sapUiSmallMargin">
             <Label text="Donor Type"/>
             <Text text="{donorType}"/>
 
-            <Label text="HNI" class="sapUiSmallMarginTop"/>
+            <Label text="HNI" class="sapUiTinyMarginTop"/>
             <Text text="{= ${isHNI} ? 'Yes' : 'No' }"/>
+          </VBox>
+        </Panel>
+
+        <!-- ===== Next Best Action (AI) ===== -->
+        <Panel expandable="false" class="dmDetailsPanel sapUiSmallMarginTop">
+          <headerToolbar>
+            <Toolbar>
+              <HBox alignItems="Center">
+                <core:Icon src="sap-icon://ai" class="dmAiIcon"/>
+                <Title text="Next Best Action" level="H3" class="sapUiSmallMarginBegin"/>
+              </HBox>
+            </Toolbar>
+          </headerToolbar>
+
+          <!-- Placeholder جميل + فاضي لاحقاً -->
+          <VBox class="sapUiSmallMargin dmAiBox" width="100%">
+            <HBox alignItems="Center" class="sapUiTinyMarginBottom">
+              <core:Icon src="sap-icon://lightbulb" class="dmAiHintIcon"/>
+              <Text
+                text="AI suggestions will appear here based on donor profile and activity."
+                class="dmAiHintText sapUiSmallMarginBegin"/>
+            </HBox>
+
+            <!-- intentionally empty body for later -->
+            <VBox height="2.5rem"/>
           </VBox>
         </Panel>
 
