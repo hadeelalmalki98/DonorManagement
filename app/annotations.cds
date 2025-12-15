@@ -491,3 +491,43 @@ annotate deelSrv.DonorPersona with @UI.Facets: [
   { $Type: 'UI.ReferenceFacet', ID: 'Main', Label: 'General Information', Target: '@UI.FieldGroup#Main' }
 ];
 
+// ---------------------------
+// Donor AI Buttons + Sections
+// ---------------------------
+
+annotate deelSrv.Donor with @UI.Identification: [
+  {
+    $Type  : 'UI.DataFieldForAction',
+    Action : 'deelSrv.GenerateDonorSummary',
+    Label  : 'Generate AI'
+  },
+  {
+    $Type  : 'UI.DataFieldForAction',
+    Action : 'deelSrv.RecommendNextBestAction',
+    Label  : 'Best Recommended Action'
+  }
+];
+
+annotate deelSrv.Donor with @UI.FieldGroup #AIInsights: {
+  $Type: 'UI.FieldGroupType',
+  Data: [
+    { $Type: 'UI.DataField', Value: aiSummary, Label: 'AI Summary' }
+  ]
+};
+
+annotate deelSrv.Donor with @UI.FieldGroup #AIRecommendation: {
+  $Type: 'UI.FieldGroupType',
+  Data: [
+    { $Type: 'UI.DataField', Value: nextBestAction,       Label: 'Next Best Action' },
+    { $Type: 'UI.DataField', Value: nextBestActionReason, Label: 'Reason' },
+    { $Type: 'UI.DataField', Value: sampleMessage,        Label: 'Sample Message' },
+    { $Type: 'UI.DataField', Value: nextBestActionAt,     Label: 'Recommended At' }
+  ]
+};
+
+// add 2 facets without touching your existing Main facet
+annotate deelSrv.Donor with @UI.Facets: [
+  { $Type: 'UI.ReferenceFacet', ID: 'Main', Label: 'General Information', Target: '@UI.FieldGroup#Main' },
+  { $Type: 'UI.ReferenceFacet', ID: 'AI', Label: 'AI Insights', Target: '@UI.FieldGroup#AIInsights' },
+  { $Type: 'UI.ReferenceFacet', ID: 'Reco', Label: 'Engagement Recommendation', Target: '@UI.FieldGroup#AIRecommendation' }
+];

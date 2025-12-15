@@ -20,6 +20,13 @@ entity Donor : cuid, managed {
     stateProvince: String(50);
   postalCode: String(20);
   address: String(255);
+    // --- AI fields ---
+  aiSummary            : String(1000);
+  nextBestAction       : String(60);
+  nextBestActionReason : String(300);
+  nextBestActionAt     : Timestamp;
+  sampleMessage        : String(2000);
+
 
 }
 

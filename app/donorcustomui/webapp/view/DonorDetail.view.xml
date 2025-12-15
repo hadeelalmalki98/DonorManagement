@@ -73,28 +73,55 @@
           </VBox>
         </Panel>
 
-        <!-- ===== Next Best Action (AI) ===== -->
+        <!-- ===== AI (Summary + Next Best Action) ===== -->
         <Panel expandable="false" class="dmDetailsPanel sapUiSmallMarginTop">
           <headerToolbar>
             <Toolbar>
-              <HBox alignItems="Center">
-                <core:Icon src="sap-icon://ai" class="dmAiIcon"/>
-                <Title text="Next Best Action" level="H3" class="sapUiSmallMarginBegin"/>
+              <HBox alignItems="Center" width="100%" justifyContent="SpaceBetween">
+                <HBox alignItems="Center">
+                  <core:Icon src="sap-icon://ai" class="dmAiIcon"/>
+                  <Title text="AI Insights" level="H3" class="sapUiSmallMarginBegin"/>
+                </HBox>
+
+                <HBox>
+                  <Button
+                    text="Generate AI"
+                    type="Emphasized"
+                    icon="sap-icon://ai"
+                    press=".onGenerateAISummary"/>
+
+                  <Button
+                    text="Recommend Next Action"
+                    icon="sap-icon://lightbulb"
+                    class="sapUiSmallMarginBegin"
+                    press=".onRecommendNextBestAction"/>
+                </HBox>
               </HBox>
             </Toolbar>
           </headerToolbar>
 
-          <!-- Placeholder جميل + فاضي لاحقاً -->
           <VBox class="sapUiSmallMargin dmAiBox" width="100%">
-            <HBox alignItems="Center" class="sapUiTinyMarginBottom">
-              <core:Icon src="sap-icon://lightbulb" class="dmAiHintIcon"/>
-              <Text
-                text="AI suggestions will appear here based on donor profile and activity."
-                class="dmAiHintText sapUiSmallMarginBegin"/>
-            </HBox>
 
-            <!-- intentionally empty body for later -->
-            <VBox height="2.5rem"/>
+            <!-- AI Summary -->
+            <Label text="AI Summary"/>
+            <Text text="{aiSummary}" wrapping="true"/>
+
+            <!-- Recommendation -->
+            <Toolbar class="sapUiSmallMarginTop">
+              <Title text="Engagement Recommendation" level="H4"/>
+            </Toolbar>
+
+            <Label text="Next Best Action" class="sapUiTinyMarginTop"/>
+            <Text text="{nextBestAction}" wrapping="true"/>
+
+            <Label text="Reason" class="sapUiTinyMarginTop"/>
+            <Text text="{nextBestActionReason}" wrapping="true"/>
+
+            <Label text="Sample Message" class="sapUiTinyMarginTop"/>
+            <Text text="{sampleMessage}" wrapping="true"/>
+
+            <Label text="Recommended At" class="sapUiTinyMarginTop"/>
+            <Text text="{nextBestActionAt}"/>
           </VBox>
         </Panel>
 

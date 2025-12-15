@@ -66,6 +66,20 @@ sap.ui.define([
       return !!v;
     },
 
+    _refreshObject: function () {
+      try {
+        var sModelName = this._getMainModelName();
+        var oBinding = this.getView().getElementBinding(sModelName);
+        if (oBinding && oBinding.refresh) {
+          oBinding.refresh(true);
+        }
+      } catch (ex) {
+        // eslint-disable-next-line no-console
+        console.warn("Refresh skipped:", ex);
+      }
+      this.getView().updateBindings(true);
+    },
+
     /* ================= ROUTE MATCH + BIND CONTEXT ================= */
 
     _onMatched: function (oEvent) {
@@ -88,13 +102,64 @@ sap.ui.define([
         path: sPath,
         model: sModelName,
         parameters: {
-          "$select": "ID,name,email,phone,country,stateProvince,city,postalCode,address,donorType,isHNI,status"
+          // ✅ أضفنا حقول AI هنا عشان تظهر بالواجهة
+          "$select": "ID,name,email,phone,country,stateProvince,city,postalCode,address,donorType,isHNI,status," +
+            "aiSummary,nextBestAction,nextBestActionReason,nextBestActionAt,sampleMessage"
         },
         events: {
           change: function () { this.getView().updateBindings(true); }.bind(this),
           dataReceived: function () { this.getView().updateBindings(true); }.bind(this)
         }
       });
+    },
+
+    /* ================= AI ACTIONS ================= */
+
+    onGenerateAISummary: function () {
+      var oCtx = this._getViewContext();
+      if (!oCtx) {
+        MessageToast.show("No context");
+        return;
+      }
+
+      var oModel = this._getMainModel();
+      try {
+        // OData V4 bound action call
+        var oAction = oModel.bindContext("deelSrv.GenerateDonorSummary(...)", oCtx);
+        oAction.execute().then(function () {
+          this._refreshObject();
+          MessageToast.show("AI Summary generated ✅");
+        }.bind(this)).catch(function (e) {
+          // eslint-disable-next-line no-console
+          console.error(e);
+          MessageBox.error((e && e.message) ? e.message : "Generate AI failed ❌");
+        });
+      } catch (ex) {
+        MessageBox.error(ex.message || String(ex));
+      }
+    },
+
+    onRecommendNextBestAction: function () {
+      var oCtx = this._getViewContext();
+      if (!oCtx) {
+        MessageToast.show("No context");
+        return;
+      }
+
+      var oModel = this._getMainModel();
+      try {
+        var oAction = oModel.bindContext("deelSrv.RecommendNextBestAction(...)", oCtx);
+        oAction.execute().then(function () {
+          this._refreshObject();
+          MessageToast.show("Recommendation generated ✅");
+        }.bind(this)).catch(function (e) {
+          // eslint-disable-next-line no-console
+          console.error(e);
+          MessageBox.error((e && e.message) ? e.message : "Recommend action failed ❌");
+        });
+      } catch (ex) {
+        MessageBox.error(ex.message || String(ex));
+      }
     },
 
     /* ================= NAV BACK ================= */
@@ -235,20 +300,7 @@ sap.ui.define([
 
       p.then(function () {
         this.onEditCancel();
-
-        // ✅ refresh آمن (لو فشل ما يطيّح الحفظ)
-        try {
-          var sModelName = this._getMainModelName();
-          var oBinding = this.getView().getElementBinding(sModelName);
-          if (oBinding && oBinding.refresh) {
-            oBinding.refresh(true);
-          }
-        } catch (ex) {
-          // eslint-disable-next-line no-console
-          console.warn("Refresh skipped:", ex);
-        }
-
-        this.getView().updateBindings(true);
+        this._refreshObject();
         MessageToast.show("Donor updated ✅");
       }.bind(this)).catch(function (e) {
         // eslint-disable-next-line no-console
